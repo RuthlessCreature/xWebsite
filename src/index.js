@@ -1,5 +1,6 @@
 import { AUTOMATION_GUIDE, AUTOMATION_GUIDE_SLUG } from "./industrial-automation-guide.js";
 import { SOLUTION_OVERVIEW } from "./industrial-automation-overview.js";
+import { LABORATORY_PAGES, TOPIC_CALLOUT, TOPIC_READINGS, WORKSTATION_PAGES, WORKSTATION_SLUG } from "./topic-pages.js";
 
 const BASE = "https://xiaodu.tech";
 
@@ -433,12 +434,114 @@ function processCards(dict) {
   return ["1","2","3","4","5"].map(id => `<article><span>0${id}</span><strong>${esc(dict.process[id].title)}</strong><p>${esc(dict.process[id].text)}</p></article>`).join("");
 }
 
+const RELATED_LABEL = {
+  "zh-cn": "相关页面",
+  "zh-tw": "相關頁面",
+  en: "Related pages",
+  ja: "関連ページ",
+  es: "Páginas relacionadas",
+  pt: "Páginas relacionadas",
+  ru: "Связанные страницы"
+};
+
+const FAQ_LABEL = {
+  "zh-cn": "常见问题",
+  "zh-tw": "常見問題",
+  en: "Common questions",
+  ja: "よくある質問",
+  es: "Preguntas frecuentes",
+  pt: "Perguntas frequentes",
+  ru: "Частые вопросы"
+};
+
+function topicLinks(lang, links) {
+  return `<p class="topic-links">${links.map(link => `<a href="/${lang}/${link.path}">${esc(link.label)}</a>`).join("")}</p>`;
+}
+
+function readingSection(lang, key) {
+  const reading = TOPIC_READINGS[key]?.[lang];
+  if (!reading) return "";
+  return `<section class="section detail-scope"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(reading.eyebrow)}</span><h2>${esc(reading.title)}</h2></div><p>${esc(reading.text)}</p></div>${topicLinks(lang, reading.links)}</div></section>`;
+}
+
+function topicArticle(lang, page) {
+  const sections = page.sections.map((section, index) => `<section class="guide-block"><span class="guide-number">0${index + 1}</span><h2>${esc(section.title)}</h2><p>${esc(section.body)}</p><ul>${section.points.map(point => `<li>${esc(point)}</li>`).join("")}</ul></section>`).join("");
+  const links = page.links.map(link => `<li><a href="/${lang}/${link.path}">${esc(link.label)}</a></li>`).join("");
+  return `<section class="section guide-content"><div class="shell guide-layout"><div class="guide-main">${sections}<section class="guide-note"><p>${esc(page.note)}</p></section></div><aside class="guide-sidebar"><h2>${esc(RELATED_LABEL[lang])}</h2><ul>${links}</ul><a class="btn btn-primary" href="/${lang}/contact/">${esc(UI[lang].contactNicole)} →</a></aside></div></section>`;
+}
+
+function topicFaq(lang, page) {
+  const faqs = page.faq.map(item => `<details><summary>${esc(item.question)}</summary><p>${esc(item.answer)}</p></details>`).join("");
+  return `<section class="section faq-section"><div class="shell faq-layout"><div><span class="eyebrow">FAQ</span><h2>${esc(FAQ_LABEL[lang])}</h2></div><div class="faq-list">${faqs}</div></div></section>`;
+}
+
+function topicFaqSchema(page) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faq.map(item => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer }
+    }))
+  };
+}
+
+function linkedCards(lang, dict, refs) {
+  const ui = UI[lang], du = DETAIL_UI[lang];
+  return refs.map(ref => {
+    if (ref.kind === "solution") {
+      const item = SOLUTIONS.find(entry => entry.slug === ref.slug);
+      return `<a class="case-card" href="/${lang}/solutions/${item.slug}/"><img src="${item.image}" alt="" loading="lazy"><div class="case-body"><span class="case-market">${esc(ui.solution)}</span><h3>${esc(dict.solution[item.id].title)}</h3><p>${esc(dict.solution[item.id].text)}</p></div></a>`;
+    }
+    if (ref.kind === "case") {
+      const item = CASES.find(entry => entry.slug === ref.slug);
+      return `<a class="case-card" href="/${lang}/cases/${item.slug}/"><img src="${item.image}" alt="" loading="lazy"><div class="case-body"><span class="case-market">${esc(du.scenarioLabel)}</span><h3>${esc(dict.case[item.id].title)}</h3><p>${esc(dict.case[item.id].text)}</p></div></a>`;
+    }
+    const item = INDUSTRIES.find(entry => entry.slug === ref.slug);
+    const image = CASES.find(entry => entry.id === item.cases[0]).image;
+    return `<a class="case-card" href="/${lang}/industries/${item.slug}/"><img src="${image}" alt="" loading="lazy"><div class="case-body"><span class="case-market">${esc(du.industryLabel)}</span><h3>${esc(du.industryNames[item.key])}</h3><p>${esc(dict.case[item.cases[0]].text)}</p></div></a>`;
+  }).join("");
+}
+
+function topicCallout(lang) {
+  const callout = TOPIC_CALLOUT[lang];
+  return `<section class="section detail-scope"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(callout.eyebrow)}</span><h2>${esc(callout.title)}</h2></div><p>${esc(callout.text)}</p></div>${topicLinks(lang, callout.links)}</div></section>`;
+}
+
+function workstationPage(lang, dict) {
+  const page = WORKSTATION_PAGES[lang], ui = UI[lang];
+  const cards = linkedCards(lang, dict, [
+    { kind: "solution", slug: "robotic-automation" },
+    { kind: "case", slug: "flexible-robotic-workstation" },
+    { kind: "case", slug: "robot-machine-tending-inspection" },
+    { kind: "industry", slug: "laboratory-automation" }
+  ]);
+  const body = `
+  <section class="library-hero guide-hero"><div class="shell"><a class="breadcrumb" href="/${lang}/solutions/">← ${esc(ui.solutions)}</a><span class="eyebrow">${esc(page.eyebrow)}</span><h1>${esc(page.title)}</h1><p>${esc(page.intro)}</p></div></section>
+  ${topicArticle(lang, page)}
+  ${topicFaq(lang, page)}
+  <section class="section cases-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(RELATED_LABEL[lang])}</span><h2>${esc(ui.relatedSolutions)}</h2></div></div><div class="detail-related-grid">${cards}</div></div></section>`;
+  const canonicalPath = `solutions/${WORKSTATION_SLUG}/`;
+  const schema = [
+    { "@context": "https://schema.org", "@type": "Service", name: page.title, description: page.description, provider: { "@type": "Organization", name: "Zhuhai Xiaodu Intelligent Technology Co., Ltd." }, areaServed: "Worldwide" },
+    topicFaqSchema(page),
+    breadcrumbJsonLd(lang, [
+      { name: ui.home, path: `/${lang}/` },
+      { name: ui.solutions, path: `/${lang}/solutions/` },
+      { name: page.title, path: `/${lang}/${canonicalPath}` }
+    ])
+  ];
+  return shellPage({ lang, title: page.title, description: page.description, canonicalPath, body, dict, ui, schema, image: SOLUTIONS[0].image });
+}
+
 function solutionPage(lang, dict, item) {
   const ui=UI[lang], du=DETAIL_UI[lang], data=dict.solution[item.id];
   const related = CASES.filter(c=>c.related.includes(item.id)).slice(0,3);
   const body=`
   <section class="detail-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.9),rgba(9,27,40,.28)),url('${item.image}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/">← ${esc(ui.back)}</a><span class="detail-type">${esc(ui.solution)}</span><h1>${esc(data.title)}</h1><p>${esc(data.text)}</p><a class="btn btn-primary" href="#contact">${esc(ui.discuss)} →</a></div></div></section>
   <section class="section detail-scope"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(ui.scope)}</span><h2>${esc(data.title)}</h2></div><p>${esc(data.text)}</p></div><div class="detail-cap-grid"><article><span>01</span><strong>${esc(data.a)}</strong></article><article><span>02</span><strong>${esc(data.b)}</strong></article><article><span>03</span><strong>${esc(data.c)}</strong></article></div></div></section>
+  ${readingSection(lang, `solutions/${item.slug}`)}
   <section class="section process-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">PROJECT DELIVERY</span><h2>${esc(ui.delivery)}</h2></div><p>${esc(dict.process.desc)}</p></div><div class="process-grid">${processCards(dict)}</div></div></section>
   ${related.length ? `<section class="section cases-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">PROJECTS</span><h2>${esc(ui.relatedCases)}</h2></div></div><div class="detail-related-grid">${related.map(c=>`<a class="case-card" href="/${lang}/cases/${c.slug}/"><img src="${c.image}" alt="" loading="lazy"><div class="case-body"><span class="case-market">${esc(du.scenarioLabel)} · ${esc(dict.case[c.id].market)}</span><h3>${esc(dict.case[c.id].title)}</h3><p>${esc(dict.case[c.id].text)}</p></div></a>`).join("")}</div></div></section>` : ""}
   `;
@@ -464,6 +567,7 @@ function casePage(lang, dict, item) {
   <section class="detail-hero case-study-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.93),rgba(9,27,40,.18)),url('${item.image}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/cases/">← ${esc(ui.back)}</a><span class="detail-type">${esc(du.scenarioLabel)} · ${esc(data.market)}</span><h1>${esc(pageTitle)}</h1><p>${esc(data.text)}</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com?subject=${emailSubject}">${esc(ui.discuss)} →</a><a class="btn btn-ghost" href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a></div></div></div></section>
 
   <p class="case-disclosure shell">${esc(du.caseDisclosure)}</p>
+  ${readingSection(lang, `cases/${item.slug}`)}
 
   <section class="case-facts"><div class="shell case-facts-grid">
     <div><span>${esc(du.market)}</span><strong>${esc(data.market)}</strong></div>
@@ -514,7 +618,7 @@ function solutionsIndexPage(lang, dict) {
   const briefCards=overview.briefItems.map((item,index)=>`<article><span>0${index+1}</span><strong>${esc(item)}</strong></article>`).join("");
   const guide=AUTOMATION_GUIDE[lang];
   const guideLink=guide ? `<section class="section guide-callout"><div class="shell"><span class="eyebrow">${esc(guide.eyebrow)}</span><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p><a class="btn btn-primary" href="/${lang}/resources/${AUTOMATION_GUIDE_SLUG}/">${esc(lang==="zh-cn"?"查看项目清单":"Read the project checklist")} →</a></div></section>` : "";
-  const body=`<section class="library-hero"><div class="shell"><span class="eyebrow">SOLUTIONS</span><h1>${esc(du.solutionsTitle)}</h1><p>${esc(du.solutionsIntro)}</p></div></section><section class="section cases-section"><div class="shell"><div class="case-grid library-grid">${cards}</div></div></section><section class="section detail-scope"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.eyebrow)}</span><h2>${esc(overview.title)}</h2></div><p>${esc(overview.intro)}</p></div><div class="detail-cap-grid detail-cap-grid-four">${integrationCards}</div></div></section><section class="section process-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.briefEyebrow)}</span><h2>${esc(overview.briefTitle)}</h2></div><p>${esc(overview.briefIntro)}</p></div><div class="process-grid">${briefCards}</div></div></section>${guideLink}`;
+  const body=`<section class="library-hero"><div class="shell"><span class="eyebrow">SOLUTIONS</span><h1>${esc(du.solutionsTitle)}</h1><p>${esc(du.solutionsIntro)}</p></div></section><section class="section cases-section"><div class="shell"><div class="case-grid library-grid">${cards}</div></div></section>${topicCallout(lang)}<section class="section detail-scope"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.eyebrow)}</span><h2>${esc(overview.title)}</h2></div><p>${esc(overview.intro)}</p></div><div class="detail-cap-grid detail-cap-grid-four">${integrationCards}</div></div></section><section class="section process-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.briefEyebrow)}</span><h2>${esc(overview.briefTitle)}</h2></div><p>${esc(overview.briefIntro)}</p></div><div class="process-grid">${briefCards}</div></div></section>${guideLink}`;
   return shellPage({lang,title:du.solutionsTitle,description:du.solutionsIntro,canonicalPath:"solutions/",body,dict,ui});
 }
 
@@ -557,11 +661,11 @@ function industriesIndexPage(lang, dict) {
   const editorial=lang==="en" ? [
     "<section class=\"section\"><div class=\"shell\"><div class=\"section-head\"><div><span class=\"eyebrow\">SYSTEM INTEGRATION</span><h2>What industrial automation integration covers</h2></div></div>",
     "<p>An industrial automation system integrator connects equipment, controls, software and operating procedures around a defined production requirement. The engineering task is to agree what the system must do, how it exchanges signals and data with existing assets, how abnormal conditions are handled, and how the result will be accepted.</p>",
-    "<p>Xiaodu’s solution areas include <a href=\"/en/solutions/robotic-automation/\">robotic automation</a>, <a href=\"/en/solutions/machine-vision/\">machine vision</a>, <a href=\"/en/solutions/automated-sampling-lab/\">automated sampling and laboratory automation</a>, <a href=\"/en/solutions/custom-equipment-integration/\">custom equipment integration</a>, <a href=\"/en/solutions/industrial-software-data/\">industrial software and production data</a>, and <a href=\"/en/solutions/intelligent-workflow-automation/\">intelligent workflow automation</a>. The right combination depends on the process, materials, throughput, existing machinery and acceptance criteria.</p>",
+    "<p>Xiaodu’s solution areas include <a href=\"/en/solutions/robotic-automation/\">robotic automation</a>, <a href=\"/en/solutions/robotic-workstation/\">robotic workstations</a>, <a href=\"/en/solutions/machine-vision/\">machine vision</a>, <a href=\"/en/solutions/automated-sampling-lab/\">automated sampling and laboratory automation</a>, <a href=\"/en/solutions/custom-equipment-integration/\">custom equipment integration</a>, <a href=\"/en/solutions/industrial-software-data/\">industrial software and production data</a>, and <a href=\"/en/solutions/intelligent-workflow-automation/\">intelligent workflow automation</a>. The right combination depends on the process, materials, throughput, existing machinery and acceptance criteria.</p>",
     "<h2>Plan around the operating environment</h2>",
-    "<ul><li><strong>Manufacturing:</strong> define part presentation, machine tending, assembly steps, inspection points, changeovers and traceability before selecting a robot or cell layout.</li>",
-    "<li><strong>Mining and bulk materials:</strong> map material flow, sampling points, sample preparation, transfer routes, dust or moisture constraints and laboratory handoff.</li>",
-    "<li><strong>Laboratories:</strong> specify sample identity, preparation steps, weighing or dosing, instrument interfaces, exception handling and result recording.</li>",
+    "<ul><li><strong>Manufacturing:</strong> define part presentation, machine tending, assembly steps, inspection points, changeovers and traceability before selecting a robot or cell layout. The cell scope is on the <a href=\"/en/solutions/robotic-workstation/\">robotic workstation</a> page.</li>",
+    "<li><strong>Mining and bulk materials:</strong> map material flow, sampling points, sample preparation, transfer routes, dust or moisture constraints and laboratory handoff. That handoff is described under <a href=\"/en/industries/laboratory-automation/\">laboratory automation</a>.</li>",
+    "<li><strong>Laboratories:</strong> specify sample identity, preparation steps, instrument interfaces, exception handling and result recording. The published boundary is on the <a href=\"/en/industries/laboratory-automation/\">laboratory automation</a> page.</li>",
     "<li><strong>Logistics and warehousing:</strong> document receiving, identification, routing, conveyor or palletizing interfaces, order data and how operators recover from blocked flows.</li>",
     "<li><strong>Process and heavy industry:</strong> establish the control boundary, field signals, operating states, interlocks, alarms and the information operators need to act safely.</li></ul>",
     "<h2>Define interfaces and acceptance before detailed design</h2>",
@@ -575,6 +679,7 @@ function industriesIndexPage(lang, dict) {
   const body=[
     "<section class=\"library-hero\"><div class=\"shell\"><span class=\"eyebrow\">INDUSTRIES</span><h1>"+esc(title)+"</h1><p>"+esc(du.industriesIntro)+"</p></div></section>",
     "<section class=\"section cases-section\"><div class=\"shell\"><div class=\"case-grid library-grid\">"+cards+"</div></div></section>",
+    topicCallout(lang),
     editorial,
     checklistLink
   ].join("");
@@ -582,19 +687,26 @@ function industriesIndexPage(lang, dict) {
 }
 function industryPage(lang, dict, item) {
   const ui=UI[lang], du=DETAIL_UI[lang], title=du.industryNames[item.key];
+  const lab=item.slug==="laboratory-automation" ? LABORATORY_PAGES[lang] : null;
   const caseItems=item.cases.map(id=>CASES.find(c=>c.id===id)).filter(Boolean);
   const solutionItems=item.solutions.map(id=>SOLUTIONS.find(x=>x.id===id)).filter(Boolean);
   const heroImage=caseItems[0]?.image || solutionItems[0]?.image;
   const summary=caseItems.map(c=>dict.case[c.id].text).join(" ");
+  const description=lab ? lab.description : summary;
+  const intro=lab ? lab.intro : summary;
   const caseCards=caseItems.map(c=>`<a class="case-card" href="/${lang}/cases/${c.slug}/"><img src="${c.image}" alt="" loading="lazy"><div class="case-body"><span class="case-market">${esc(dict.case[c.id].market)}</span><h3>${esc(dict.case[c.id].title)}</h3><p>${esc(dict.case[c.id].text)}</p></div></a>`).join("");
   const solutionCards=solutionItems.map(x=>`<a class="case-card" href="/${lang}/solutions/${x.slug}/"><img src="${x.image}" alt="" loading="lazy"><div class="case-body"><span class="case-market">${esc(ui.solution)}</span><h3>${esc(dict.solution[x.id].title)}</h3><p>${esc(dict.solution[x.id].text)}</p></div></a>`).join("");
   const body=`
-  <section class="detail-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.93),rgba(9,27,40,.22)),url('${heroImage}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/industries/">← ${esc(ui.back)}</a><span class="detail-type">${esc(du.industryLabel)}</span><h1>${esc(title)}</h1><p>${esc(summary)}</p><a class="btn btn-primary" href="#contact">${esc(ui.discuss)} →</a></div></div></section>
+  <section class="detail-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.93),rgba(9,27,40,.22)),url('${heroImage}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/industries/">← ${esc(ui.back)}</a><span class="detail-type">${esc(du.industryLabel)}</span><h1>${esc(title)}</h1><p>${esc(intro)}</p><a class="btn btn-primary" href="#contact">${esc(ui.discuss)} →</a></div></div></section>
+  ${lab ? topicArticle(lang, lab) : readingSection(lang, `industries/${item.slug}`)}
   <section class="section cases-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">PROJECTS</span><h2>${esc(du.industryCases)}</h2></div><p>${esc(du.industriesIntro)}</p></div><div class="detail-related-grid">${caseCards}</div></div></section>
   <section class="section process-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">SOLUTIONS</span><h2>${esc(du.industrySolutions)}</h2></div></div><div class="detail-related-grid">${solutionCards}</div></div></section>
+  ${lab ? topicFaq(lang, lab) : ""}
   `;
-  const schema={"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":summary,"about":title};
-  return shellPage({lang,title,description:summary,canonicalPath:`industries/${item.slug}/`,body,dict,ui,schema:[schema,breadcrumbJsonLd(lang,[{name:ui.home,path:`/${lang}/`},{name:du.industriesTitle,path:`/${lang}/industries/`},{name:title,path:`/${lang}/industries/${item.slug}/`}])],image:heroImage});
+  const schema=[{"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":description,"about":title}];
+  if(lab) schema.push(topicFaqSchema(lab));
+  schema.push(breadcrumbJsonLd(lang,[{name:ui.home,path:`/${lang}/`},{name:du.industriesTitle,path:`/${lang}/industries/`},{name:title,path:`/${lang}/industries/${item.slug}/`}]));
+  return shellPage({lang,title,description,canonicalPath:`industries/${item.slug}/`,body,dict,ui,schema,image:heroImage});
 }
 
 function optionList(values) {
@@ -773,11 +885,19 @@ function sitemap() {
     if (AUTOMATION_GUIDE[lang]) urls.push(`${BASE}/${lang}/resources/${AUTOMATION_GUIDE_SLUG}/`);
     for(const i of INDUSTRIES) urls.push(`${BASE}/${lang}/industries/${i.slug}/`);
     for(const s of SOLUTIONS) urls.push(`${BASE}/${lang}/solutions/${s.slug}/`);
+    urls.push(`${BASE}/${lang}/solutions/${WORKSTATION_SLUG}/`);
     for(const c of CASES) urls.push(`${BASE}/${lang}/cases/${c.slug}/`);
   }
   const baseline="2026-10-03T22:37:05.000Z";
+  const refreshed="2026-11-30";
   const updatedAt=(url)=>{
     const path=new URL(url).pathname;
+    if(/\/solutions\/robotic-workstation\/$/.test(path)) return refreshed;
+    if(/\/industries\/laboratory-automation\/$/.test(path)) return refreshed;
+    if(/\/solutions\/(robotic-automation|automated-sampling-lab)\/$/.test(path)) return refreshed;
+    if(/\/cases\/(flexible-robotic-workstation|laboratory-robotic-automation|robot-machine-tending-inspection)\/$/.test(path)) return refreshed;
+    if(/\/industries\/(precision-manufacturing|mining-bulk-materials)\/$/.test(path)) return refreshed;
+    if(/\/(solutions|industries)\/$/.test(path)) return refreshed;
     if(/^\/(en|zh-cn)\/resources\/industrial-automation-project-checklist\/$/.test(path)) return "2026-10-08";
     if(/^\/(zh-cn|zh-tw|en|ja|es|pt|ru)\/contact\/$/.test(path)) return "2026-10-05T03:35:04.000Z";
     if(/^\/(zh-cn|zh-tw)\/cases\/$/.test(path)) return "2026-10-03T23:24:36.000Z";
@@ -846,6 +966,7 @@ export default {
 
     const solutionMatch=rest.match(/^solutions\/([^/]+)$/);
     if(solutionMatch){
+      if(solutionMatch[1]===WORKSTATION_SLUG) return new Response(workstationPage(lang,dict),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
       const item=SOLUTIONS.find(x=>x.slug===solutionMatch[1]);
       if(item) return new Response(solutionPage(lang,dict,item),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
     }

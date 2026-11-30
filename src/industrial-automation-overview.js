@@ -68,7 +68,7 @@ export const SOLUTION_OVERVIEW = {
     intro: "産業オートメーションのシステムインテグレーターは、明確な生産課題に合わせて設備、制御、画像処理、ソフトウェアを調整します。珠海小度が公開する対応領域は、ロボット、マシンビジョン、自動サンプリング、専用設備、制御、産業ソフトウェアです。具体的な構成は工程、既存インターフェース、検収条件に応じて定めます。",
     layers: [
       { title: "工程とシステム範囲", text: "製品や材料、工程、処理量の目標、前後設備との接続、異常時の動作を整理します。" },
-      { title: "ロボットと設備", text: "生産課題に応じて、ロボットセル、搬送、専用設備、既存機械との接続を調整します。" },
+      { title: "ロボットと設備", text: "生産課題に応じて、ロボットワークステーション、搬送、専用設備、既存機械との接続を調整します。" },
       { title: "画像検査、サンプリング、計測", text: "検査、測定、識別、自動サンプリング、ラボ工程を設備や記録と連携させます。" },
       { title: "制御と生産データ", text: "PLC、I/O、通信、アラーム、産業ソフトウェアを接続し、運転状態と合意済み記録を追跡できるようにします。" }
     ],
@@ -89,7 +89,7 @@ export const SOLUTION_OVERVIEW = {
     intro: "Un integrador de automatización industrial coordina equipos, controles, visión y software en torno a una tarea de producción definida. Zhuhai Xiaodu publica capacidades en robótica, visión artificial, muestreo automatizado, equipos especiales, control y software industrial. Cada proyecto define su alcance según el proceso, las interfaces existentes y los criterios de aceptación.",
     layers: [
       { title: "Proceso y límites del sistema", text: "Defina el producto o material, las etapas, el objetivo de producción, las interfaces anteriores y posteriores y la respuesta ante anomalías." },
-      { title: "Robótica y equipos", text: "Coordine celdas robotizadas, manipulación, equipos especiales y conexiones con máquinas existentes según la tarea." },
+      { title: "Robótica y equipos", text: "Coordine células robotizadas, manipulación, equipos especiales y conexiones con máquinas existentes según la tarea." },
       { title: "Visión, muestreo e instrumentos", text: "Integre inspección, medición, identificación, muestreo automatizado y operaciones de laboratorio con sus equipos y registros." },
       { title: "Control y datos de producción", text: "Conecte PLC, I/O, comunicaciones, alarmas y software industrial para poder seguir estados y registros acordados." }
     ],
@@ -110,7 +110,7 @@ export const SOLUTION_OVERVIEW = {
     intro: "Um integrador de automação industrial coordena equipamentos, controles, visão e software em torno de uma tarefa de produção definida. A Zhuhai Xiaodu publica capacidades em robótica, visão computacional, amostragem automatizada, equipamentos especiais, controle e software industrial. O escopo de cada projeto depende do processo, das interfaces existentes e dos critérios de aceitação.",
     layers: [
       { title: "Processo e limites do sistema", text: "Defina o produto ou material, as etapas, a meta de produção, as interfaces anteriores e posteriores e a resposta a condições anormais." },
-      { title: "Robótica e equipamentos", text: "Coordene células robóticas, movimentação, equipamentos especiais e conexões com máquinas existentes conforme a tarefa." },
+      { title: "Robótica e equipamentos", text: "Coordene células robotizadas, movimentação, equipamentos especiais e conexões com máquinas existentes conforme a tarefa." },
       { title: "Visão, amostragem e instrumentos", text: "Integre inspeção, medição, identificação, amostragem automatizada e operações de laboratório aos equipamentos e registros." },
       { title: "Controle e dados de produção", text: "Conecte PLCs, I/O, comunicação, alarmes e software industrial para acompanhar estados e registros acordados." }
     ],
