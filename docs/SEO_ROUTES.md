@@ -65,9 +65,9 @@ Total indexable localized pages: **168**, plus an English and Simplified Chinese
 
 Every detail page includes direct contact paths to:
 
-Yusuf<br>
-+86 132 4269 4270<br>
-abd.yusuf.ibrahim.mustafa@gmail.com
+Nicole<br>
+Phone / WeChat: 13923387986<br>
+13923387986@163.com
 
 
 ## Industry slugs

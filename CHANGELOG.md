@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Unreleased
+
+### Changed
+- Public project contact is Nicole. The phone 13923387986 is labeled as phone and WeChat, and the direct email is 13923387986@163.com.
+
 ## 2.0.0 — 2026-09-29
 
 ### Changed
