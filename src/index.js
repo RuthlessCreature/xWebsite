@@ -321,11 +321,11 @@ function organizationJsonLd() {
     "alternateName":"珠海小度智能科技有限公司",
     "url":BASE + "/",
     "sameAs":["https://www.youtube.com/@XiaoduAutomation"],
-    "email":"13923387986@163.com",
+    "email":"abd.yusuf.ibrahim.mustafa@gmail.com",
     "telephone":"+86 139 2338 7986",
     "address":{"@type":"PostalAddress","addressLocality":"Zhuhai","addressRegion":"Guangdong","addressCountry":"CN"},
     "areaServed":"Worldwide",
-    "contactPoint":[contactPoint("contact@xiaodu.tech"), contactPoint("13923387986@163.com")]
+    "contactPoint":[contactPoint("contact@xiaodu.tech"), contactPoint("abd.yusuf.ibrahim.mustafa@gmail.com")]
   };
 }
 
@@ -363,7 +363,7 @@ function header(lang, ui, dict, availableLanguages = Object.keys(LANGS)) {
   const du=DETAIL_UI[lang];
   return `
   <header class="site-header">
-    <div class="header-top"><div class="shell header-top-inner"><span>${esc(ui.global)}</span><div class="header-contact"><a href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></div></div></div>
+    <div class="header-top"><div class="shell header-top-inner"><span>${esc(ui.global)}</span><div class="header-contact"><a href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div></div>
     <div class="shell nav-shell detail-nav-shell">
       <a class="brand" href="/${lang}/"><span class="brand-mark">XD</span><span class="brand-copy"><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small></span></a>
       <nav class="detail-nav"><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du?.industriesTitle || "Industries")}</a><a href="/${lang}/#about">${esc(ui.about)}</a></nav>
@@ -376,8 +376,8 @@ function contact(lang, ui) {
   return `
   <section class="contact-section" id="contact">
     <div class="shell contact-layout">
-      <div class="contact-main"><span class="eyebrow light">${esc(ui.discuss)}</span><h2>${esc(ui.ctaTitle)}</h2><p>${esc(ui.ctaText)}</p><div class="contact-actions"><a class="btn btn-light" href="tel:+8613923387986">${esc(ui.contactNicole)}</a><a class="btn btn-outline-light" href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></div></div>
-      <aside class="contact-person"><span class="contact-label">Business Contact</span><strong>Nicole</strong><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></aside>
+      <div class="contact-main"><span class="eyebrow light">${esc(ui.discuss)}</span><h2>${esc(ui.ctaTitle)}</h2><p>${esc(ui.ctaText)}</p><div class="contact-actions"><a class="btn btn-light" href="tel:+8613923387986">${esc(ui.contactNicole)}</a><a class="btn btn-outline-light" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div>
+      <aside class="contact-person"><span class="contact-label">Business Contact</span><strong>Nicole</strong><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></aside>
     </div>
   </section>`;
 }
@@ -424,7 +424,7 @@ ${schema ? (Array.isArray(schema) ? schema : [schema]).map(x=>`<script type="app
 ${header(lang,ui,dict,availableLanguages)}
 <main>${body}</main>
 ${contact(lang,ui)}
-<footer class="site-footer"><div class="shell footer-layout"><div><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small><a href="https://www.youtube.com/@XiaoduAutomation" target="_blank" rel="noopener noreferrer">YouTube</a></div><div class="footer-contact"><span>Nicole</span><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:contact@xiaodu.tech">${esc(ui.businessEmailLabel)}: contact@xiaodu.tech</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></div><p>© 2026 Zhuhai Xiaodu Intelligent Technology Co., Ltd.</p></div></footer>
+<footer class="site-footer"><div class="shell footer-layout"><div><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small><a href="https://www.youtube.com/@XiaoduAutomation" target="_blank" rel="noopener noreferrer">YouTube</a></div><div class="footer-contact"><span>Nicole</span><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:contact@xiaodu.tech">${esc(ui.businessEmailLabel)}: contact@xiaodu.tech</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div><p>© 2026 Zhuhai Xiaodu Intelligent Technology Co., Ltd.</p></div></footer>
 <script src="/app.js" defer></script>
 </body></html>`;
 }
@@ -461,7 +461,7 @@ function casePage(lang, dict, item) {
   const faqs=du.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
   const emailSubject=encodeURIComponent("Project inquiry - "+data.title);
   const body=`
-  <section class="detail-hero case-study-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.93),rgba(9,27,40,.18)),url('${item.image}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/cases/">← ${esc(ui.back)}</a><span class="detail-type">${esc(du.scenarioLabel)} · ${esc(data.market)}</span><h1>${esc(pageTitle)}</h1><p>${esc(data.text)}</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:13923387986@163.com?subject=${emailSubject}">${esc(ui.discuss)} →</a><a class="btn btn-ghost" href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a></div></div></div></section>
+  <section class="detail-hero case-study-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.93),rgba(9,27,40,.18)),url('${item.image}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/cases/">← ${esc(ui.back)}</a><span class="detail-type">${esc(du.scenarioLabel)} · ${esc(data.market)}</span><h1>${esc(pageTitle)}</h1><p>${esc(data.text)}</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com?subject=${emailSubject}">${esc(ui.discuss)} →</a><a class="btn btn-ghost" href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a></div></div></div></section>
 
   <p class="case-disclosure shell">${esc(du.caseDisclosure)}</p>
 
@@ -606,7 +606,7 @@ function inquiryPage(lang, dict) {
   const body=`
   <section class="inquiry-hero"><div class="shell inquiry-hero-grid">
     <div><span class="eyebrow">${esc(q.eyebrow)}</span><h1>${esc(q.title)}</h1><p>${esc(q.intro)}</p></div>
-    <aside><span>${esc(q.direct)}</span><strong>Nicole</strong><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></aside>
+    <aside><span>${esc(q.direct)}</span><strong>Nicole</strong><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></aside>
   </div></section>
   <section class="section inquiry-section"><div class="shell inquiry-layout">
     <form class="inquiry-form" data-inquiry-form
@@ -643,13 +643,13 @@ function inquiryPage(lang, dict) {
 
     <aside class="inquiry-side">
       <span class="eyebrow">DIRECT CONTACT</span><h2>Nicole</h2>
-      <a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a>
+      <a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a>
       <a href="mailto:contact@xiaodu.tech">contact@xiaodu.tech</a>
       <p>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</p>
     </aside>
   </div></section>
   <script src="/inquiry.js" defer></script>`;
-  const schema={"@context":"https://schema.org","@type":"ContactPage","name":q.title,"description":q.intro,"mainEntity":{"@type":"Organization","name":"Zhuhai Xiaodu Intelligent Technology Co., Ltd.","email":"13923387986@163.com","telephone":"+86 139 2338 7986","contactPoint":organizationJsonLd().contactPoint}};
+  const schema={"@context":"https://schema.org","@type":"ContactPage","name":q.title,"description":q.intro,"mainEntity":{"@type":"Organization","name":"Zhuhai Xiaodu Intelligent Technology Co., Ltd.","email":"abd.yusuf.ibrahim.mustafa@gmail.com","telephone":"+86 139 2338 7986","contactPoint":organizationJsonLd().contactPoint}};
   return shellPage({lang,title:q.title,description:q.intro,canonicalPath:"contact/",body,dict,ui,schema});
 }
 
@@ -733,7 +733,7 @@ async function handleInquiry(request, env) {
     const body=encodeURIComponent(summary+"\n\nSelected files must be attached manually if this email fallback is used.");
     return Response.json({
       ok:true,inquiryId:id,emailSent,archived,messageId,summary,
-      fallbackMailto:`mailto:13923387986@163.com?subject=${subject}&body=${body}`,
+      fallbackMailto:`mailto:abd.yusuf.ibrahim.mustafa@gmail.com?subject=${subject}&body=${body}`,
       files:fileMeta
     },{headers:{"cache-control":"no-store"}});
   }catch(e){

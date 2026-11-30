@@ -122,9 +122,9 @@ function validateSiteEntities(html, site) {
     if (!organization.name) errors.push("Organization is missing name");
     const points = Array.isArray(organization.contactPoint) ? organization.contactPoint : [organization.contactPoint];
     if (site.host === "xiaodu.tech") {
-      if (organization.email !== "13923387986@163.com") errors.push("Organization email does not match Nicole's contact");
+      if (organization.email !== "abd.yusuf.ibrahim.mustafa@gmail.com") errors.push("Organization email does not match Nicole's contact");
       if (!/139\D*2338\D*7986/.test(organization.telephone || "")) errors.push("Organization telephone does not match Nicole's contact");
-      if (!points.some((point) => point?.name === "Nicole" && point.email === "13923387986@163.com" && /139\D*2338\D*7986/.test(point.telephone || "") && /wechat/i.test(`${point.description || ""} ${point.additionalProperty?.name || ""}`))) {
+      if (!points.some((point) => point?.name === "Nicole" && point.email === "abd.yusuf.ibrahim.mustafa@gmail.com" && /139\D*2338\D*7986/.test(point.telephone || "") && /wechat/i.test(`${point.description || ""} ${point.additionalProperty?.name || ""}`))) {
         errors.push("Organization ContactPoint is missing Nicole's phone / WeChat contact details");
       }
     } else {
@@ -171,7 +171,7 @@ for (const site of sites) {
   if (!llms.trim()) throw new Error(`${site.host}: llms.txt is empty`);
   if (keyFile.trim() !== key) throw new Error(`${site.host}: IndexNow key verification failed`);
   if (site.host === "xiaodu.tech") {
-    if (!contact.includes("13923387986@163.com") || !contact.includes("13923387986") || !/Nicole/i.test(contact) || !contact.includes("微信")) {
+    if (!contact.includes("abd.yusuf.ibrahim.mustafa@gmail.com") || !contact.includes("13923387986") || !/Nicole/i.test(contact) || !contact.includes("微信")) {
       throw new Error(`${site.host}: contact page does not contain Nicole's phone / WeChat contact details`);
     }
   } else if (!contact.includes("abd.yusuf.ibrahim.mustafa@gmail.com") || !/132\D*4269\D*4270/.test(contact) || !/Yusuf/i.test(contact)) {
