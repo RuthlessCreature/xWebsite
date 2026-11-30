@@ -32,7 +32,7 @@ The Worker:
 
 Nicole<br>
 Phone / WeChat: 13923387986<br>
-13923387986@163.com
+abd.yusuf.ibrahim.mustafa@gmail.com
 
 ## Enable automatic email delivery
 
@@ -50,7 +50,7 @@ Destination:
 
 `abd.yusuf.ibrahim.mustafa@gmail.com`
 
-This verified address is only the Worker `send_email` destination, including `previews.send_email`. It is not the public contact email. The website shows `13923387986@163.com`.
+This verified address is the Worker `send_email` destination, including `previews.send_email`, and the public contact email. The website shows `abd.yusuf.ibrahim.mustafa@gmail.com`.
 
 After Cloudflare Email Service has a verified sender domain and verified destination address, add a Workers Email binding named `EMAIL`. Preview deployments need the same verified destination under `previews.send_email` in `wrangler.jsonc`. No front-end code changes are required.
 

@@ -67,7 +67,7 @@ Every detail page includes direct contact paths to:
 
 Nicole<br>
 Phone / WeChat: 13923387986<br>
-13923387986@163.com
+abd.yusuf.ibrahim.mustafa@gmail.com
 
 
 ## Industry slugs

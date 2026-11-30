@@ -37,7 +37,7 @@
 **Nicole**
 
 - Phone / WeChat: 13923387986
-- Email: 13923387986@163.com
+- Email: abd.yusuf.ibrahim.mustafa@gmail.com
 
 ## UI
 

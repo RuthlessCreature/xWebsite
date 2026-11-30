@@ -22,4 +22,4 @@ Project scope, suitability, schedule and pricing depend on the production proces
 Nicole  
 Phone / WeChat: 13923387986  
 Business email: contact@xiaodu.tech  
-Direct email: 13923387986@163.com
+Direct email: abd.yusuf.ibrahim.mustafa@gmail.com
