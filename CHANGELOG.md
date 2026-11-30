@@ -4,7 +4,7 @@
 
 ### Changed
 - Public project contact is Nicole. The phone 13923387986 is labeled as phone and WeChat, and the direct email is 13923387986@163.com.
-- Preview deployments declare the same Nicole email destination so `wrangler preview` can bind `EMAIL`.
+- Worker `send_email` and preview email bindings stay on the existing verified destination. The public mailto address is `13923387986@163.com`.
 
 ## 2.0.0 — 2026-09-29
 

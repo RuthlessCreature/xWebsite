@@ -716,7 +716,7 @@ async function handleInquiry(request, env) {
           attachments.push({content:await file.arrayBuffer(),filename:file.name,type:file.type||"application/octet-stream",disposition:"attachment"});
         }
         const result=await env.EMAIL.send({
-          to:"13923387986@163.com",
+          to:"abd.yusuf.ibrahim.mustafa@gmail.com",
           from:{email:"inquiry@xiaodu.tech",name:"Xiaodu Project Inquiry"},
           replyTo:{email,name},
           subject:`[${id}] ${projectType} — ${company} / ${country}`,
