@@ -2,7 +2,13 @@
 
 ## Unreleased
 
+### Added
+- Seven-language robotic workstation pages at `/{lang}/solutions/robotic-workstation/`. The Spanish page is titled Célula robotizada. The Simplified Chinese page is titled 机器人工作站. Copy stays inside the robotic cell scope already published on the site.
+- Laboratory automation industry pages now explain sampling and preparation, sample identity, instrument loading, records and acceptance. They do not add clinical, pharmaceutical or certification claims.
+
 ### Changed
+- Robotic automation, sampling, manufacturing, mining and the related scenario pages link to the workstation and laboratory pages.
+- Spanish and Portuguese wording for the existing robotic-cell scope uses célula robotizada.
 - Public project contact is Nicole. The phone 13923387986 is labeled as phone and WeChat, and the direct email is abd.yusuf.ibrahim.mustafa@gmail.com.
 - Worker `send_email` and preview email bindings stay on the existing verified destination. The public mailto address is `abd.yusuf.ibrahim.mustafa@gmail.com`.
 

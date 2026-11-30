@@ -57,6 +57,8 @@ export const AUTOMATION_GUIDE = {
     links: [
       { label: "Industrial automation solutions", path: "solutions/" },
       { label: "Robotic automation", path: "solutions/robotic-automation/" },
+      { label: "Robotic workstation", path: "solutions/robotic-workstation/" },
+      { label: "Laboratory automation", path: "industries/laboratory-automation/" },
       { label: "Machine vision and inspection", path: "solutions/machine-vision/" },
       { label: "Custom equipment integration", path: "solutions/custom-equipment-integration/" }
     ],
@@ -118,6 +120,8 @@ export const AUTOMATION_GUIDE = {
     links: [
       { label: "工业自动化解决方案", path: "solutions/" },
       { label: "机器人自动化", path: "solutions/robotic-automation/" },
+      { label: "机器人工作站", path: "solutions/robotic-workstation/" },
+      { label: "实验室自动化", path: "industries/laboratory-automation/" },
       { label: "机器视觉与检测", path: "solutions/machine-vision/" },
       { label: "专用设备与系统集成", path: "solutions/custom-equipment-integration/" }
     ],

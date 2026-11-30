@@ -26,7 +26,7 @@ Each language exposes:
 - 6 solution pages
 - 8 project-case pages
 
-Total indexable localized pages: **168**, plus an English and Simplified Chinese project-planning resource.
+The current indexable URL count is in the section below.
 
 ## Solution slugs
 
@@ -36,6 +36,7 @@ Total indexable localized pages: **168**, plus an English and Simplified Chinese
 - custom-equipment-integration
 - industrial-software-data
 - intelligent-workflow-automation
+- robotic-workstation (explainer linked from robotic automation; not one of the six solution cards)
 
 ## Case slugs
 
@@ -86,6 +87,7 @@ Per language:
 - 1 project inquiry page
 - 3 library index pages
 - 6 solution detail pages
+- 1 robotic workstation explainer
 - 8 project case-study pages
 - 5 industry landing pages
 
@@ -95,4 +97,6 @@ Per language:
 - The two language versions link to each other with matching canonical and hreflang declarations; the page is included in the XML sitemap and `llms.txt`.
 - The resource covers process requirements, interface boundaries, exception handling, acceptance evidence, and handover. It cites ISA and CSIA references without claiming certification or standards compliance.
 
-Total: **24 pages per language × 7 languages + 2 resource pages = 170 indexable URLs**.
+Total: **25 pages per language × 7 languages + 2 resource pages = 177 indexable URLs**.
+
+The robotic workstation explainer is published in all seven languages at `/{lang}/solutions/robotic-workstation/`. The Spanish title and H1 are “Célula robotizada”; the Simplified Chinese title and H1 are “机器人工作站”. The laboratory automation industry pages at `/{lang}/industries/laboratory-automation/` carry the sampling, preparation, instrument-loading and records scope already published on the site. Scenario pages remain labeled as illustrative scopes.

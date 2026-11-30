@@ -5,8 +5,9 @@
 ## About and services
 
 - Industrial robotics and automation system integration.
+- Robotic workstations for machine tending, handling, assembly, palletizing and laboratory tasks.
 - Machine vision, inspection and production data platforms.
-- Automated sampling and laboratory automation.
+- Automated sampling and laboratory automation for coal, ore and bulk materials, including sample transport, instrument loading and records.
 - Custom equipment, production-line integration and project engineering.
 - Project fit, delivery scope, schedule and pricing depend on the specific requirements and are confirmed after review.
 
@@ -14,6 +15,11 @@
 
 - English home: https://xiaodu.tech/en/
 - English industrial automation solutions: https://xiaodu.tech/en/solutions/
+- Robotic workstation: https://xiaodu.tech/en/solutions/robotic-workstation/
+- 机器人工作站: https://xiaodu.tech/zh-cn/solutions/robotic-workstation/
+- Célula robotizada: https://xiaodu.tech/es/solutions/robotic-workstation/
+- Laboratory automation: https://xiaodu.tech/en/industries/laboratory-automation/
+- 实验室自动化: https://xiaodu.tech/zh-cn/industries/laboratory-automation/
 - Industries: https://xiaodu.tech/en/industries/
 - Project cases: https://xiaodu.tech/zh-cn/cases/
 

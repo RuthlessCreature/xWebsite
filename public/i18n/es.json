@@ -61,8 +61,8 @@
   "solution": {
     "1": {
       "title": "Automatización robótica",
-      "text": "Carga y descarga, manipulación, ensamblaje, paletizado, operaciones de laboratorio y celdas robóticas a medida.",
-      "a": "Ingeniería de celdas robóticas",
+      "text": "Carga y descarga, manipulación, ensamblaje, paletizado, operaciones de laboratorio y células robotizadas a medida.",
+      "a": "Ingeniería de células robotizadas",
       "b": "Integración de pinzas y periféricos",
       "c": "Ciclo, seguridad e interbloqueos"
     },
