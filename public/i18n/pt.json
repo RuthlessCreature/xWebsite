@@ -225,12 +225,15 @@
     "eyebrow": "Iniciar um projeto",
     "title": "Envie fotos da planta, desenhos ou requisitos.",
     "desc": "Primeiro avaliamos viabilidade, abordagem e riscos; depois avançamos para uma proposta formal. Quanto antes as restrições reais forem claras, mais rápido o projeto avança.",
-    "call": "Ligar para Yusuf",
+    "call": "Telefone / WeChat: Nicole",
     "email": "Enviar projeto por e-mail",
     "personLabel": "Contato comercial",
-    "note": "Para projetos de automação, visão computacional, automação de laboratório e software industrial."
+    "note": "Para projetos de automação, visão computacional, automação de laboratório e software industrial.",
+    "headerPhone": "Nicole · Telefone / WeChat: 13923387986",
+    "phoneLine": "Telefone / WeChat: 13923387986",
+    "emailLine": "E-mail direto: 13923387986@163.com"
   },
-  "mobileContact": "Falar com Yusuf",
+  "mobileContact": "Telefone / WeChat Nicole",
   "industries": {
     "eyebrow": "INDUSTRIES",
     "title": "Ambientes industriais que conhecemos bem",

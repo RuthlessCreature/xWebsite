@@ -42,13 +42,13 @@ const CASES = [
 ];
 
 const UI = {
-  "zh-cn": {home:"首页", solutions:"解决方案", cases:"项目示例", process:"交付流程", about:"关于我们", contact:"联系我们", scope:"典型交付范围", delivery:"项目如何推进", relatedCases:"相关项目范围示例", relatedSolutions:"相关解决方案", discuss:"讨论你的项目", ctaTitle:"把现场照片、图纸或需求发给 Yusuf。", ctaText:"先判断能不能做、怎么做、风险在哪里，再进入正式方案。", back:"返回首页", global:"面向海外项目交付", project:"项目示意", solution:"解决方案", contactYusuf:"联系 Yusuf", phoneLabel:"电话 / WhatsApp", emailLabel:"联系邮箱", businessEmailLabel:"业务邮箱"},
-  "zh-tw": {home:"首頁", solutions:"解決方案", cases:"專案示例", process:"交付流程", about:"關於我們", contact:"聯絡我們", scope:"典型交付範圍", delivery:"專案如何推進", relatedCases:"相關專案範圍示例", relatedSolutions:"相關解決方案", discuss:"討論你的專案", ctaTitle:"把現場照片、圖紙或需求發給 Yusuf。", ctaText:"先判斷能不能做、怎麼做、風險在哪裡，再進入正式方案。", back:"返回首頁", global:"面向海外專案交付", project:"專案示意", solution:"解決方案", contactYusuf:"聯絡 Yusuf", phoneLabel:"電話 / WhatsApp", emailLabel:"聯絡郵箱", businessEmailLabel:"業務郵箱"},
-  "en": {home:"Home", solutions:"Solutions", cases:"Scenarios", process:"Delivery", about:"About", contact:"Contact", scope:"Typical Delivery Scope", delivery:"How the Project Moves Forward", relatedCases:"Related Scope Examples", relatedSolutions:"Related Solutions", discuss:"Discuss Your Project", ctaTitle:"Send Yusuf your site photos, drawings or requirements.", ctaText:"We assess feasibility, approach and risk first, then move into a formal proposal.", back:"Back to Home", global:"Built for International Project Delivery", project:"Illustrative Scenario", solution:"Solution", contactYusuf:"Contact Yusuf", phoneLabel:"Phone / WhatsApp", emailLabel:"Direct email", businessEmailLabel:"Business email"},
-  "ja": {home:"ホーム", solutions:"ソリューション", cases:"シナリオ例", process:"導入プロセス", about:"会社情報", contact:"お問い合わせ", scope:"主な納入範囲", delivery:"プロジェクトの進め方", relatedCases:"関連するシステム範囲例", relatedSolutions:"関連ソリューション", discuss:"プロジェクトを相談", ctaTitle:"現場写真、図面、要件を Yusuf へお送りください。", ctaText:"実現可能性、方法、リスクを整理してから正式提案へ進みます。", back:"ホームへ戻る", global:"海外プロジェクト対応", project:"想定シナリオ", solution:"ソリューション", contactYusuf:"Yusuf に連絡", phoneLabel:"電話 / WhatsApp", emailLabel:"連絡用メール", businessEmailLabel:"業務用メール"},
-  "es": {home:"Inicio", solutions:"Soluciones", cases:"Escenarios", process:"Entrega", about:"Nosotros", contact:"Contacto", scope:"Alcance típico de entrega", delivery:"Cómo avanza el proyecto", relatedCases:"Ejemplos de alcance relacionados", relatedSolutions:"Soluciones relacionadas", discuss:"Hablemos de su proyecto", ctaTitle:"Envíe a Yusuf fotos de planta, planos o requisitos.", ctaText:"Primero evaluamos viabilidad, enfoque y riesgos; después preparamos la propuesta formal.", back:"Volver al inicio", global:"Preparados para proyectos internacionales", project:"Escenario ilustrativo", solution:"Solución", contactYusuf:"Contactar con Yusuf", phoneLabel:"Teléfono / WhatsApp", emailLabel:"Correo directo", businessEmailLabel:"Correo comercial"},
-  "pt": {home:"Início", solutions:"Soluções", cases:"Cenários", process:"Entrega", about:"Sobre nós", contact:"Contato", scope:"Escopo típico de entrega", delivery:"Como o projeto avança", relatedCases:"Exemplos de escopo relacionados", relatedSolutions:"Soluções relacionadas", discuss:"Fale sobre seu projeto", ctaTitle:"Envie para Yusuf fotos da planta, desenhos ou requisitos.", ctaText:"Primeiro avaliamos viabilidade, abordagem e riscos; depois avançamos para a proposta formal.", back:"Voltar ao início", global:"Preparados para projetos internacionais", project:"Cenário ilustrativo", solution:"Solução", contactYusuf:"Falar com Yusuf", phoneLabel:"Telefone / WhatsApp", emailLabel:"E-mail direto", businessEmailLabel:"E-mail comercial"},
-  "ru": {home:"Главная", solutions:"Решения", cases:"Сценарии", process:"Реализация", about:"О компании", contact:"Контакты", scope:"Типовой объём поставки", delivery:"Как ведётся проект", relatedCases:"Примеры возможного объёма", relatedSolutions:"Связанные решения", discuss:"Обсудить проект", ctaTitle:"Пришлите Yusuf фото площадки, чертежи или требования.", ctaText:"Сначала оцениваем реализуемость, подход и риски, затем готовим формальное предложение.", back:"На главную", global:"Готовы к международным проектам", project:"Иллюстративный сценарий", solution:"Решение", contactYusuf:"Связаться с Yusuf", phoneLabel:"Телефон / WhatsApp", emailLabel:"Прямой email", businessEmailLabel:"Рабочий email"}
+  "zh-cn": {home:"首页", solutions:"解决方案", cases:"项目示例", process:"交付流程", about:"关于我们", contact:"联系我们", scope:"典型交付范围", delivery:"项目如何推进", relatedCases:"相关项目范围示例", relatedSolutions:"相关解决方案", discuss:"讨论你的项目", ctaTitle:"把现场照片、图纸或需求发给 Nicole。", ctaText:"先判断能不能做、怎么做、风险在哪里，再进入正式方案。", back:"返回首页", global:"面向海外项目交付", project:"项目示意", solution:"解决方案", contactNicole:"电话/微信联系 Nicole", phoneLabel:"电话/微信", emailLabel:"联系邮箱", businessEmailLabel:"业务邮箱"},
+  "zh-tw": {home:"首頁", solutions:"解決方案", cases:"專案示例", process:"交付流程", about:"關於我們", contact:"聯絡我們", scope:"典型交付範圍", delivery:"專案如何推進", relatedCases:"相關專案範圍示例", relatedSolutions:"相關解決方案", discuss:"討論你的專案", ctaTitle:"把現場照片、圖紙或需求發給 Nicole。", ctaText:"先判斷能不能做、怎麼做、風險在哪裡，再進入正式方案。", back:"返回首頁", global:"面向海外專案交付", project:"專案示意", solution:"解決方案", contactNicole:"電話/微信聯絡 Nicole", phoneLabel:"電話/微信", emailLabel:"聯絡郵箱", businessEmailLabel:"業務郵箱"},
+  "en": {home:"Home", solutions:"Solutions", cases:"Scenarios", process:"Delivery", about:"About", contact:"Contact", scope:"Typical Delivery Scope", delivery:"How the Project Moves Forward", relatedCases:"Related Scope Examples", relatedSolutions:"Related Solutions", discuss:"Discuss Your Project", ctaTitle:"Send Nicole your site photos, drawings or requirements.", ctaText:"We assess feasibility, approach and risk first, then move into a formal proposal.", back:"Back to Home", global:"Built for International Project Delivery", project:"Illustrative Scenario", solution:"Solution", contactNicole:"Call Nicole · Phone / WeChat", phoneLabel:"Phone / WeChat", emailLabel:"Direct email", businessEmailLabel:"Business email"},
+  "ja": {home:"ホーム", solutions:"ソリューション", cases:"シナリオ例", process:"導入プロセス", about:"会社情報", contact:"お問い合わせ", scope:"主な納入範囲", delivery:"プロジェクトの進め方", relatedCases:"関連するシステム範囲例", relatedSolutions:"関連ソリューション", discuss:"プロジェクトを相談", ctaTitle:"現場写真、図面、要件を Nicole へお送りください。", ctaText:"実現可能性、方法、リスクを整理してから正式提案へ進みます。", back:"ホームへ戻る", global:"海外プロジェクト対応", project:"想定シナリオ", solution:"ソリューション", contactNicole:"電話 / WeChat で Nicole に連絡", phoneLabel:"電話 / WeChat", emailLabel:"連絡用メール", businessEmailLabel:"業務用メール"},
+  "es": {home:"Inicio", solutions:"Soluciones", cases:"Escenarios", process:"Entrega", about:"Nosotros", contact:"Contacto", scope:"Alcance típico de entrega", delivery:"Cómo avanza el proyecto", relatedCases:"Ejemplos de alcance relacionados", relatedSolutions:"Soluciones relacionadas", discuss:"Hablemos de su proyecto", ctaTitle:"Envíe a Nicole fotos de planta, planos o requisitos.", ctaText:"Primero evaluamos viabilidad, enfoque y riesgos; después preparamos la propuesta formal.", back:"Volver al inicio", global:"Preparados para proyectos internacionales", project:"Escenario ilustrativo", solution:"Solución", contactNicole:"Teléfono / WeChat: Nicole", phoneLabel:"Teléfono / WeChat", emailLabel:"Correo directo", businessEmailLabel:"Correo comercial"},
+  "pt": {home:"Início", solutions:"Soluções", cases:"Cenários", process:"Entrega", about:"Sobre nós", contact:"Contato", scope:"Escopo típico de entrega", delivery:"Como o projeto avança", relatedCases:"Exemplos de escopo relacionados", relatedSolutions:"Soluções relacionadas", discuss:"Fale sobre seu projeto", ctaTitle:"Envie para Nicole fotos da planta, desenhos ou requisitos.", ctaText:"Primeiro avaliamos viabilidade, abordagem e riscos; depois avançamos para a proposta formal.", back:"Voltar ao início", global:"Preparados para projetos internacionais", project:"Cenário ilustrativo", solution:"Solução", contactNicole:"Telefone / WeChat: Nicole", phoneLabel:"Telefone / WeChat", emailLabel:"E-mail direto", businessEmailLabel:"E-mail comercial"},
+  "ru": {home:"Главная", solutions:"Решения", cases:"Сценарии", process:"Реализация", about:"О компании", contact:"Контакты", scope:"Типовой объём поставки", delivery:"Как ведётся проект", relatedCases:"Примеры возможного объёма", relatedSolutions:"Связанные решения", discuss:"Обсудить проект", ctaTitle:"Пришлите Nicole фото площадки, чертежи или требования.", ctaText:"Сначала оцениваем реализуемость, подход и риски, затем готовим формальное предложение.", back:"На главную", global:"Готовы к международным проектам", project:"Иллюстративный сценарий", solution:"Решение", contactNicole:"Телефон / WeChat: Nicole", phoneLabel:"Телефон / WeChat", emailLabel:"Прямой email", businessEmailLabel:"Рабочий email"}
 };
 
 const INQUIRY_UI = {
@@ -57,9 +57,9 @@ const INQUIRY_UI = {
     eyebrow:"PROJECT INQUIRY", basics:"基本信息", project:"项目需求", files:"项目资料", company:"公司名称", name:"联系人", email:"邮箱", phone:"电话 / WhatsApp / 微信", country:"国家 / 地区",
     type:"项目类型", budget:"预算范围", timeline:"期望时间", contact:"首选联系方式", description:"请描述现场、问题、目标和已知约束", upload:"上传现场照片 / PDF / 图纸 / 资料", uploadHint:"最多 5 个文件；自动邮件模式下附件总量不超过 4 MB。STEP/DWG 等大文件可先提交询盘后再邮件发送。",
     consent:"我同意珠海小度智能科技有限公司使用这些信息与我联系并评估项目。", submit:"提交项目询盘", sending:"正在提交…", required:"请填写必填项并同意联系。",
-    success:"询盘已生成", emailed:"项目资料已自动发送给 Yusuf。", fallback:"Cloudflare 邮件通道尚未启用。询盘编号已生成，请点下面按钮打开邮件客户端完成发送。",
+    success:"询盘已生成", emailed:"项目资料已自动发送给 Nicole。", fallback:"Cloudflare 邮件通道尚未启用。询盘编号已生成，请点下面按钮打开邮件客户端完成发送。",
     openEmail:"打开邮件客户端", copy:"复制项目摘要", copied:"已复制", attachNote:"如果你选择了附件，请在邮件客户端里把这些文件重新附上。",
-    id:"询盘编号", direct:"也可以直接联系 Yusuf", projectTypes:["机器人自动化","机器视觉与检测","自动取制样 / 实验室自动化","定制设备 / 产线集成","工业软件 / 数据平台","流程自动化","其他"],
+    id:"询盘编号", direct:"也可以直接联系 Nicole", projectTypes:["机器人自动化","机器视觉与检测","自动取制样 / 实验室自动化","定制设备 / 产线集成","工业软件 / 数据平台","流程自动化","其他"],
     budgets:["待评估","USD 10k 以下","USD 10k–50k","USD 50k–200k","USD 200k–500k","USD 500k 以上"],
     timelines:["待评估","1个月内","1–3个月","3–6个月","6–12个月","12个月以上"]
   },
@@ -68,9 +68,9 @@ const INQUIRY_UI = {
     eyebrow:"PROJECT INQUIRY", basics:"基本資訊", project:"專案需求", files:"專案資料", company:"公司名稱", name:"聯絡人", email:"Email", phone:"電話 / WhatsApp / 微信", country:"國家 / 地區",
     type:"專案類型", budget:"預算範圍", timeline:"期望時間", contact:"首選聯絡方式", description:"請描述現場、問題、目標與已知限制", upload:"上傳現場照片 / PDF / 圖紙 / 資料", uploadHint:"最多 5 個檔案；自動郵件模式下附件總量不超過 4 MB。STEP/DWG 等大檔案可先提交詢盤後再寄送。",
     consent:"我同意珠海小度智能科技有限公司使用這些資訊與我聯絡並評估專案。", submit:"提交專案詢盤", sending:"正在提交…", required:"請填寫必填欄位並同意聯絡。",
-    success:"詢盤已建立", emailed:"專案資料已自動寄給 Yusuf。", fallback:"Cloudflare 郵件通道尚未啟用。詢盤編號已建立，請點下方按鈕開啟郵件客戶端完成寄送。",
+    success:"詢盤已建立", emailed:"專案資料已自動寄給 Nicole。", fallback:"Cloudflare 郵件通道尚未啟用。詢盤編號已建立，請點下方按鈕開啟郵件客戶端完成寄送。",
     openEmail:"開啟郵件客戶端", copy:"複製專案摘要", copied:"已複製", attachNote:"如果你選擇了附件，請在郵件客戶端重新附上這些檔案。",
-    id:"詢盤編號", direct:"也可以直接聯絡 Yusuf", projectTypes:["機器人自動化","機器視覺與檢測","自動取製樣 / 實驗室自動化","客製設備 / 產線整合","工業軟體 / 資料平台","流程自動化","其他"],
+    id:"詢盤編號", direct:"也可以直接聯絡 Nicole", projectTypes:["機器人自動化","機器視覺與檢測","自動取製樣 / 實驗室自動化","客製設備 / 產線整合","工業軟體 / 資料平台","流程自動化","其他"],
     budgets:["待評估","USD 10k 以下","USD 10k–50k","USD 50k–200k","USD 200k–500k","USD 500k 以上"],
     timelines:["待評估","1個月內","1–3個月","3–6個月","6–12個月","12個月以上"]
   },
@@ -79,9 +79,9 @@ const INQUIRY_UI = {
     eyebrow:"PROJECT INQUIRY", basics:"Contact Details", project:"Project Requirements", files:"Project Files", company:"Company", name:"Contact Name", email:"Email", phone:"Phone / WhatsApp / WeChat", country:"Country / Region",
     type:"Project Type", budget:"Budget Range", timeline:"Target Timeline", contact:"Preferred Contact", description:"Describe the site, problem, target outcome and known constraints", upload:"Upload site photos / PDF / drawings / project files", uploadHint:"Up to 5 files; automatic email mode supports up to 4 MB total attachments. Large STEP/DWG files can be sent separately after the inquiry is created.",
     consent:"I agree that Zhuhai Xiaodu Intelligent Technology may use this information to contact me and assess the project.", submit:"Submit Project Inquiry", sending:"Submitting…", required:"Please complete the required fields and consent to contact.",
-    success:"Inquiry created", emailed:"The project information has been sent to Yusuf automatically.", fallback:"Cloudflare email delivery is not enabled yet. Your inquiry ID has been created; use the button below to send the prepared email.",
+    success:"Inquiry created", emailed:"The project information has been sent to Nicole automatically.", fallback:"Cloudflare email delivery is not enabled yet. Your inquiry ID has been created; use the button below to send the prepared email.",
     openEmail:"Open Email Client", copy:"Copy Project Summary", copied:"Copied", attachNote:"If you selected files, please attach them again in your email client.",
-    id:"Inquiry ID", direct:"You can also contact Yusuf directly", projectTypes:["Robotic Automation","Machine Vision & Inspection","Automated Sampling / Laboratory Automation","Custom Equipment / Line Integration","Industrial Software / Data Platform","Workflow Automation","Other"],
+    id:"Inquiry ID", direct:"You can also contact Nicole directly", projectTypes:["Robotic Automation","Machine Vision & Inspection","Automated Sampling / Laboratory Automation","Custom Equipment / Line Integration","Industrial Software / Data Platform","Workflow Automation","Other"],
     budgets:["To be assessed","Under USD 10k","USD 10k–50k","USD 50k–200k","USD 200k–500k","Above USD 500k"],
     timelines:["To be assessed","Within 1 month","1–3 months","3–6 months","6–12 months","More than 12 months"]
   },
@@ -90,9 +90,9 @@ const INQUIRY_UI = {
     eyebrow:"PROJECT INQUIRY", basics:"基本情報", project:"プロジェクト要件", files:"プロジェクト資料", company:"会社名", name:"ご担当者", email:"メール", phone:"電話 / WhatsApp / WeChat", country:"国 / 地域",
     type:"プロジェクト種別", budget:"予算範囲", timeline:"希望時期", contact:"希望連絡方法", description:"現場、課題、目標、既知の制約をご記入ください", upload:"現場写真 / PDF / 図面 / 資料をアップロード", uploadHint:"最大5ファイル。自動メール時の添付合計は4MBまで。大きなSTEP/DWGファイルは問い合わせ作成後に別送できます。",
     consent:"珠海小度智能科技有限公司が本情報を使用して連絡し、プロジェクトを評価することに同意します。", submit:"プロジェクト相談を送信", sending:"送信中…", required:"必須項目と連絡への同意をご確認ください。",
-    success:"問い合わせを作成しました", emailed:"プロジェクト情報は Yusuf に自動送信されました。", fallback:"Cloudflareのメール送信はまだ有効化されていません。問い合わせ番号は作成済みです。下のボタンからメールを送信してください。",
+    success:"問い合わせを作成しました", emailed:"プロジェクト情報は Nicole に自動送信されました。", fallback:"Cloudflareのメール送信はまだ有効化されていません。問い合わせ番号は作成済みです。下のボタンからメールを送信してください。",
     openEmail:"メールを開く", copy:"プロジェクト概要をコピー", copied:"コピー済み", attachNote:"ファイルを選択した場合は、メールソフトで再度添付してください。",
-    id:"問い合わせ番号", direct:"Yusuf へ直接ご連絡いただけます", projectTypes:["ロボット自動化","マシンビジョン・検査","自動サンプリング / ラボ自動化","専用設備 / ライン統合","産業ソフトウェア / データ基盤","業務フロー自動化","その他"],
+    id:"問い合わせ番号", direct:"Nicole へ直接ご連絡いただけます", projectTypes:["ロボット自動化","マシンビジョン・検査","自動サンプリング / ラボ自動化","専用設備 / ライン統合","産業ソフトウェア / データ基盤","業務フロー自動化","その他"],
     budgets:["要評価","USD 10k 未満","USD 10k–50k","USD 50k–200k","USD 200k–500k","USD 500k 以上"],
     timelines:["要評価","1か月以内","1–3か月","3–6か月","6–12か月","12か月以上"]
   },
@@ -101,9 +101,9 @@ const INQUIRY_UI = {
     eyebrow:"PROJECT INQUIRY", basics:"Datos de contacto", project:"Requisitos del proyecto", files:"Archivos del proyecto", company:"Empresa", name:"Contacto", email:"Email", phone:"Teléfono / WhatsApp / WeChat", country:"País / Región",
     type:"Tipo de proyecto", budget:"Presupuesto", timeline:"Plazo objetivo", contact:"Contacto preferido", description:"Describa planta, problema, objetivo y restricciones conocidas", upload:"Subir fotos / PDF / planos / archivos", uploadHint:"Hasta 5 archivos; el modo de email automático admite hasta 4 MB en total. Los archivos STEP/DWG grandes pueden enviarse después.",
     consent:"Acepto que Zhuhai Xiaodu Intelligent Technology utilice esta información para contactarme y evaluar el proyecto.", submit:"Enviar consulta", sending:"Enviando…", required:"Complete los campos obligatorios y acepte el contacto.",
-    success:"Consulta creada", emailed:"La información del proyecto se ha enviado automáticamente a Yusuf.", fallback:"El envío de correo de Cloudflare aún no está habilitado. Su ID ya fue creado; use el botón para enviar el correo preparado.",
+    success:"Consulta creada", emailed:"La información del proyecto se ha enviado automáticamente a Nicole.", fallback:"El envío de correo de Cloudflare aún no está habilitado. Su ID ya fue creado; use el botón para enviar el correo preparado.",
     openEmail:"Abrir correo", copy:"Copiar resumen", copied:"Copiado", attachNote:"Si seleccionó archivos, vuelva a adjuntarlos en su cliente de correo.",
-    id:"ID de consulta", direct:"También puede contactar directamente con Yusuf", projectTypes:["Automatización robótica","Visión artificial e inspección","Muestreo / laboratorio automatizado","Equipos especiales / integración de línea","Software industrial / plataforma de datos","Automatización de flujos","Otro"],
+    id:"ID de consulta", direct:"También puede contactar directamente con Nicole", projectTypes:["Automatización robótica","Visión artificial e inspección","Muestreo / laboratorio automatizado","Equipos especiales / integración de línea","Software industrial / plataforma de datos","Automatización de flujos","Otro"],
     budgets:["Por evaluar","Menos de USD 10k","USD 10k–50k","USD 50k–200k","USD 200k–500k","Más de USD 500k"],
     timelines:["Por evaluar","Dentro de 1 mes","1–3 meses","3–6 meses","6–12 meses","Más de 12 meses"]
   },
@@ -112,9 +112,9 @@ const INQUIRY_UI = {
     eyebrow:"PROJECT INQUIRY", basics:"Dados de contato", project:"Requisitos do projeto", files:"Arquivos do projeto", company:"Empresa", name:"Contato", email:"Email", phone:"Telefone / WhatsApp / WeChat", country:"País / Região",
     type:"Tipo de projeto", budget:"Faixa de orçamento", timeline:"Prazo desejado", contact:"Contato preferido", description:"Descreva a planta, problema, objetivo e restrições conhecidas", upload:"Enviar fotos / PDF / desenhos / arquivos", uploadHint:"Até 5 arquivos; o modo de email automático aceita até 4 MB no total. Arquivos STEP/DWG grandes podem ser enviados depois.",
     consent:"Concordo que a Zhuhai Xiaodu Intelligent Technology use estas informações para entrar em contato e avaliar o projeto.", submit:"Enviar consulta", sending:"Enviando…", required:"Preencha os campos obrigatórios e aceite o contato.",
-    success:"Consulta criada", emailed:"As informações do projeto foram enviadas automaticamente para Yusuf.", fallback:"O envio de email pelo Cloudflare ainda não está habilitado. Seu ID já foi criado; use o botão abaixo para enviar o email preparado.",
+    success:"Consulta criada", emailed:"As informações do projeto foram enviadas automaticamente para Nicole.", fallback:"O envio de email pelo Cloudflare ainda não está habilitado. Seu ID já foi criado; use o botão abaixo para enviar o email preparado.",
     openEmail:"Abrir email", copy:"Copiar resumo", copied:"Copiado", attachNote:"Se selecionou arquivos, anexe-os novamente no cliente de email.",
-    id:"ID da consulta", direct:"Você também pode falar diretamente com Yusuf", projectTypes:["Automação robótica","Visão computacional e inspeção","Amostragem / laboratório automatizado","Equipamentos especiais / integração de linha","Software industrial / plataforma de dados","Automação de fluxo","Outro"],
+    id:"ID da consulta", direct:"Você também pode falar diretamente com Nicole", projectTypes:["Automação robótica","Visão computacional e inspeção","Amostragem / laboratório automatizado","Equipamentos especiais / integração de linha","Software industrial / plataforma de dados","Automação de fluxo","Outro"],
     budgets:["A avaliar","Abaixo de USD 10k","USD 10k–50k","USD 50k–200k","USD 200k–500k","Acima de USD 500k"],
     timelines:["A avaliar","Dentro de 1 mês","1–3 meses","3–6 meses","6–12 meses","Mais de 12 meses"]
   },
@@ -123,9 +123,9 @@ const INQUIRY_UI = {
     eyebrow:"PROJECT INQUIRY", basics:"Контактные данные", project:"Требования проекта", files:"Файлы проекта", company:"Компания", name:"Контактное лицо", email:"Email", phone:"Телефон / WhatsApp / WeChat", country:"Страна / Регион",
     type:"Тип проекта", budget:"Бюджет", timeline:"Желаемый срок", contact:"Предпочтительный канал", description:"Опишите площадку, проблему, цель и известные ограничения", upload:"Загрузить фото / PDF / чертежи / файлы", uploadHint:"До 5 файлов; в режиме автоматической почты общий размер вложений до 4 МБ. Большие STEP/DWG можно отправить отдельно.",
     consent:"Я согласен, что Zhuhai Xiaodu Intelligent Technology использует эти данные для связи со мной и оценки проекта.", submit:"Отправить запрос", sending:"Отправка…", required:"Заполните обязательные поля и подтвердите согласие на связь.",
-    success:"Запрос создан", emailed:"Информация по проекту автоматически отправлена Yusuf.", fallback:"Отправка почты Cloudflare пока не включена. Номер запроса создан; используйте кнопку ниже для отправки подготовленного письма.",
+    success:"Запрос создан", emailed:"Информация по проекту автоматически отправлена Nicole.", fallback:"Отправка почты Cloudflare пока не включена. Номер запроса создан; используйте кнопку ниже для отправки подготовленного письма.",
     openEmail:"Открыть почту", copy:"Копировать описание", copied:"Скопировано", attachNote:"Если вы выбрали файлы, приложите их повторно в почтовом клиенте.",
-    id:"Номер запроса", direct:"Также можно связаться с Yusuf напрямую", projectTypes:["Роботизация","Машинное зрение и контроль","Автоотбор проб / лабораторная автоматизация","Спецоборудование / интеграция линий","Промышленное ПО / платформа данных","Автоматизация процессов","Другое"],
+    id:"Номер запроса", direct:"Также можно связаться с Nicole напрямую", projectTypes:["Роботизация","Машинное зрение и контроль","Автоотбор проб / лабораторная автоматизация","Спецоборудование / интеграция линий","Промышленное ПО / платформа данных","Автоматизация процессов","Другое"],
     budgets:["Оценить позже","До USD 10k","USD 10k–50k","USD 50k–200k","USD 200k–500k","Свыше USD 500k"],
     timelines:["Оценить позже","До 1 месяца","1–3 месяца","3–6 месяцев","6–12 месяцев","Более 12 месяцев"]
   }
@@ -302,6 +302,17 @@ function faqJsonLd(du) {
 
 function organizationJsonLd() {
   const languages=Object.values(LANGS).map(value=>value.asset);
+  const contactPoint=(email)=>({
+    "@type":"ContactPoint",
+    "name":"Nicole",
+    "telephone":"+86 139 2338 7986",
+    "email":email,
+    "contactType":"sales",
+    "description":"Phone / WeChat",
+    "additionalProperty":{"@type":"PropertyValue","name":"WeChat","value":"13923387986"},
+    "availableLanguage":languages,
+    "areaServed":"Worldwide"
+  });
   return {
     "@type":"Organization",
     "@id":BASE + "/#organization",
@@ -310,11 +321,11 @@ function organizationJsonLd() {
     "alternateName":"珠海小度智能科技有限公司",
     "url":BASE + "/",
     "sameAs":["https://www.youtube.com/@XiaoduAutomation"],
-    "email":"abd.yusuf.ibrahim.mustafa@gmail.com",
-    "telephone":"+86 132 4269 4270",
+    "email":"13923387986@163.com",
+    "telephone":"+86 139 2338 7986",
     "address":{"@type":"PostalAddress","addressLocality":"Zhuhai","addressRegion":"Guangdong","addressCountry":"CN"},
     "areaServed":"Worldwide",
-    "contactPoint":[{"@type":"ContactPoint","name":"Yusuf","telephone":"+86 132 4269 4270","email":"contact@xiaodu.tech","contactType":"sales","availableLanguage":languages,"areaServed":"Worldwide"},{"@type":"ContactPoint","name":"Yusuf","telephone":"+86 132 4269 4270","email":"abd.yusuf.ibrahim.mustafa@gmail.com","contactType":"sales","availableLanguage":languages,"areaServed":"Worldwide"}]
+    "contactPoint":[contactPoint("contact@xiaodu.tech"), contactPoint("13923387986@163.com")]
   };
 }
 
@@ -352,7 +363,7 @@ function header(lang, ui, dict, availableLanguages = Object.keys(LANGS)) {
   const du=DETAIL_UI[lang];
   return `
   <header class="site-header">
-    <div class="header-top"><div class="shell header-top-inner"><span>${esc(ui.global)}</span><div class="header-contact"><a href="tel:+8613242694270">Yusuf · ${esc(ui.phoneLabel)}: +86 132 4269 4270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div></div>
+    <div class="header-top"><div class="shell header-top-inner"><span>${esc(ui.global)}</span><div class="header-contact"><a href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></div></div></div>
     <div class="shell nav-shell detail-nav-shell">
       <a class="brand" href="/${lang}/"><span class="brand-mark">XD</span><span class="brand-copy"><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small></span></a>
       <nav class="detail-nav"><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du?.industriesTitle || "Industries")}</a><a href="/${lang}/#about">${esc(ui.about)}</a></nav>
@@ -365,8 +376,8 @@ function contact(lang, ui) {
   return `
   <section class="contact-section" id="contact">
     <div class="shell contact-layout">
-      <div class="contact-main"><span class="eyebrow light">${esc(ui.discuss)}</span><h2>${esc(ui.ctaTitle)}</h2><p>${esc(ui.ctaText)}</p><div class="contact-actions"><a class="btn btn-light" href="tel:+8613242694270">${esc(ui.contactYusuf)}</a><a class="btn btn-outline-light" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div>
-      <aside class="contact-person"><span class="contact-label">Business Contact</span><strong>Yusuf</strong><a href="tel:+8613242694270">${esc(ui.phoneLabel)}: +86 132 4269 4270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></aside>
+      <div class="contact-main"><span class="eyebrow light">${esc(ui.discuss)}</span><h2>${esc(ui.ctaTitle)}</h2><p>${esc(ui.ctaText)}</p><div class="contact-actions"><a class="btn btn-light" href="tel:+8613923387986">${esc(ui.contactNicole)}</a><a class="btn btn-outline-light" href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></div></div>
+      <aside class="contact-person"><span class="contact-label">Business Contact</span><strong>Nicole</strong><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></aside>
     </div>
   </section>`;
 }
@@ -413,7 +424,7 @@ ${schema ? (Array.isArray(schema) ? schema : [schema]).map(x=>`<script type="app
 ${header(lang,ui,dict,availableLanguages)}
 <main>${body}</main>
 ${contact(lang,ui)}
-<footer class="site-footer"><div class="shell footer-layout"><div><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small><a href="https://www.youtube.com/@XiaoduAutomation" target="_blank" rel="noopener noreferrer">YouTube</a></div><div class="footer-contact"><span>Yusuf</span><a href="tel:+8613242694270">${esc(ui.phoneLabel)}: +86 132 4269 4270</a><a href="mailto:contact@xiaodu.tech">${esc(ui.businessEmailLabel)}: contact@xiaodu.tech</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div><p>© 2026 Zhuhai Xiaodu Intelligent Technology Co., Ltd.</p></div></footer>
+<footer class="site-footer"><div class="shell footer-layout"><div><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small><a href="https://www.youtube.com/@XiaoduAutomation" target="_blank" rel="noopener noreferrer">YouTube</a></div><div class="footer-contact"><span>Nicole</span><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:contact@xiaodu.tech">${esc(ui.businessEmailLabel)}: contact@xiaodu.tech</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></div><p>© 2026 Zhuhai Xiaodu Intelligent Technology Co., Ltd.</p></div></footer>
 <script src="/app.js" defer></script>
 </body></html>`;
 }
@@ -450,7 +461,7 @@ function casePage(lang, dict, item) {
   const faqs=du.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
   const emailSubject=encodeURIComponent("Project inquiry - "+data.title);
   const body=`
-  <section class="detail-hero case-study-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.93),rgba(9,27,40,.18)),url('${item.image}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/cases/">← ${esc(ui.back)}</a><span class="detail-type">${esc(du.scenarioLabel)} · ${esc(data.market)}</span><h1>${esc(pageTitle)}</h1><p>${esc(data.text)}</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com?subject=${emailSubject}">${esc(ui.discuss)} →</a><a class="btn btn-ghost" href="tel:+8613242694270">Yusuf · ${esc(ui.phoneLabel)}: +86 132 4269 4270</a></div></div></div></section>
+  <section class="detail-hero case-study-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,rgba(9,27,40,.93),rgba(9,27,40,.18)),url('${item.image}')"></div><div class="shell detail-hero-inner"><div><a class="breadcrumb" href="/${lang}/cases/">← ${esc(ui.back)}</a><span class="detail-type">${esc(du.scenarioLabel)} · ${esc(data.market)}</span><h1>${esc(pageTitle)}</h1><p>${esc(data.text)}</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:13923387986@163.com?subject=${emailSubject}">${esc(ui.discuss)} →</a><a class="btn btn-ghost" href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a></div></div></div></section>
 
   <p class="case-disclosure shell">${esc(du.caseDisclosure)}</p>
 
@@ -517,7 +528,7 @@ function automationGuidePage(lang, dict) {
   const links=guide.links.map(link=>`<li><a href="/${lang}/${link.path}">${esc(link.label)}</a></li>`).join("");
   const body=`
   <section class="library-hero guide-hero"><div class="shell"><a class="breadcrumb" href="/${lang}/solutions/">← ${esc(ui.solutions)}</a><span class="eyebrow">${esc(guide.eyebrow)}</span><h1>${esc(guide.title)}</h1><p>${esc(guide.intro)}</p></div></section>
-  <article class="section guide-content"><div class="shell guide-layout"><div class="guide-main">${sections}<section class="guide-block"><h2>${esc(guide.decisionTitle)}</h2><ul>${questions}</ul></section><section class="section faq-section guide-faq"><div class="faq-layout"><div><span class="eyebrow">FAQ</span><h2>${esc(lang==="zh-cn"?"常见问题":"Frequently asked questions")}</h2></div><div class="faq-list">${faqs}</div></div></section><section class="guide-note"><h2>${esc(guide.noteTitle)}</h2><p>${esc(guide.note)}</p></section><section class="guide-sources"><h2>${esc(guide.sourcesTitle)}</h2><ul>${sources}</ul></section><p class="guide-attribution">${esc(guide.sourceNote)}</p></div><aside class="guide-sidebar"><h2>${esc(guide.relatedTitle)}</h2><ul>${links}</ul><a class="btn btn-primary" href="/${lang}/contact/">${esc(ui.contactYusuf)} →</a></aside></div></article>`;
+  <article class="section guide-content"><div class="shell guide-layout"><div class="guide-main">${sections}<section class="guide-block"><h2>${esc(guide.decisionTitle)}</h2><ul>${questions}</ul></section><section class="section faq-section guide-faq"><div class="faq-layout"><div><span class="eyebrow">FAQ</span><h2>${esc(lang==="zh-cn"?"常见问题":"Frequently asked questions")}</h2></div><div class="faq-list">${faqs}</div></div></section><section class="guide-note"><h2>${esc(guide.noteTitle)}</h2><p>${esc(guide.note)}</p></section><section class="guide-sources"><h2>${esc(guide.sourcesTitle)}</h2><ul>${sources}</ul></section><p class="guide-attribution">${esc(guide.sourceNote)}</p></div><aside class="guide-sidebar"><h2>${esc(guide.relatedTitle)}</h2><ul>${links}</ul><a class="btn btn-primary" href="/${lang}/contact/">${esc(ui.contactNicole)} →</a></aside></div></article>`;
   const canonical=`${BASE}/${lang}/${canonicalPath}`;
   const org={"@type":"Organization","name":"Zhuhai Xiaodu Intelligent Technology Co., Ltd.","url":BASE+"/"};
   const schema=[
@@ -595,7 +606,7 @@ function inquiryPage(lang, dict) {
   const body=`
   <section class="inquiry-hero"><div class="shell inquiry-hero-grid">
     <div><span class="eyebrow">${esc(q.eyebrow)}</span><h1>${esc(q.title)}</h1><p>${esc(q.intro)}</p></div>
-    <aside><span>${esc(q.direct)}</span><strong>Yusuf</strong><a href="tel:+8613242694270">${esc(ui.phoneLabel)}: +86 132 4269 4270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></aside>
+    <aside><span>${esc(q.direct)}</span><strong>Nicole</strong><a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a></aside>
   </div></section>
   <section class="section inquiry-section"><div class="shell inquiry-layout">
     <form class="inquiry-form" data-inquiry-form
@@ -631,14 +642,14 @@ function inquiryPage(lang, dict) {
     </form>
 
     <aside class="inquiry-side">
-      <span class="eyebrow">DIRECT CONTACT</span><h2>Yusuf</h2>
-      <a href="tel:+8613242694270">${esc(ui.phoneLabel)}: +86 132 4269 4270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a>
+      <span class="eyebrow">DIRECT CONTACT</span><h2>Nicole</h2>
+      <a href="tel:+8613923387986">${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:13923387986@163.com">${esc(ui.emailLabel)}: 13923387986@163.com</a>
       <a href="mailto:contact@xiaodu.tech">contact@xiaodu.tech</a>
       <p>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</p>
     </aside>
   </div></section>
   <script src="/inquiry.js" defer></script>`;
-  const schema={"@context":"https://schema.org","@type":"ContactPage","name":q.title,"description":q.intro,"mainEntity":{"@type":"Organization","name":"Zhuhai Xiaodu Intelligent Technology Co., Ltd.","email":"abd.yusuf.ibrahim.mustafa@gmail.com","telephone":"+86 132 4269 4270","contactPoint":organizationJsonLd().contactPoint}};
+  const schema={"@context":"https://schema.org","@type":"ContactPage","name":q.title,"description":q.intro,"mainEntity":{"@type":"Organization","name":"Zhuhai Xiaodu Intelligent Technology Co., Ltd.","email":"13923387986@163.com","telephone":"+86 139 2338 7986","contactPoint":organizationJsonLd().contactPoint}};
   return shellPage({lang,title:q.title,description:q.intro,canonicalPath:"contact/",body,dict,ui,schema});
 }
 
@@ -722,7 +733,7 @@ async function handleInquiry(request, env) {
     const body=encodeURIComponent(summary+"\n\nSelected files must be attached manually if this email fallback is used.");
     return Response.json({
       ok:true,inquiryId:id,emailSent,archived,messageId,summary,
-      fallbackMailto:`mailto:abd.yusuf.ibrahim.mustafa@gmail.com?subject=${subject}&body=${body}`,
+      fallbackMailto:`mailto:13923387986@163.com?subject=${subject}&body=${body}`,
       files:fileMeta
     },{headers:{"cache-control":"no-store"}});
   }catch(e){

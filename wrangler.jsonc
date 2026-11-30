@@ -36,5 +36,13 @@
       "name": "EMAIL",
       "destination_address": "abd.yusuf.ibrahim.mustafa@gmail.com"
     }
-  ]
+  ],
+  "previews": {
+    "send_email": [
+      {
+        "name": "EMAIL",
+        "destination_address": "abd.yusuf.ibrahim.mustafa@gmail.com"
+      }
+    ]
+  }
 }
