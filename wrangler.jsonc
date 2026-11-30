@@ -36,5 +36,13 @@
       "name": "EMAIL",
       "destination_address": "13923387986@163.com"
     }
-  ]
+  ],
+  "previews": {
+    "send_email": [
+      {
+        "name": "EMAIL",
+        "destination_address": "13923387986@163.com"
+      }
+    ]
+  }
 }

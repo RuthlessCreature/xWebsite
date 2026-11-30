@@ -50,7 +50,7 @@ Destination:
 
 `13923387986@163.com`
 
-After Cloudflare Email Service has a verified sender domain and verified destination address, add a Workers Email binding named `EMAIL`. No front-end code changes are required.
+After Cloudflare Email Service has a verified sender domain and verified destination address, add a Workers Email binding named `EMAIL`. Preview deployments need the same binding under `previews.send_email` in `wrangler.jsonc`. No front-end code changes are required.
 
 ## Enable D1 inquiry archive
 
