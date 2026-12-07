@@ -27,7 +27,9 @@
       "/pt/*",
       "/ru/*",
       "/sitemap.xml",
-      "/robots.txt"
+      "/robots.txt",
+      "/ai-sop",
+      "/ai-sop/*"
     ],
     "html_handling": "none"
   },
@@ -44,5 +46,11 @@
         "destination_address": "abd.yusuf.ibrahim.mustafa@gmail.com"
       }
     ]
-  }
+  },
+  "r2_buckets": [
+    {
+      "binding": "AISOP_MEDIA",
+      "bucket_name": "industrial-process-ai-media"
+    }
+  ]
 }
