@@ -367,7 +367,7 @@ function header(lang, ui, dict, availableLanguages = Object.keys(LANGS)) {
     <div class="header-top"><div class="shell header-top-inner"><span>${esc(ui.global)}</span><div class="header-contact"><a href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div></div>
     <div class="shell nav-shell detail-nav-shell">
       <a class="brand" href="/${lang}/"><span class="brand-mark">XD</span><span class="brand-copy"><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small></span></a>
-      <nav class="detail-nav"><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du?.industriesTitle || "Industries")}</a><a href="/${lang}/#about">${esc(ui.about)}</a></nav>
+      <nav class="detail-nav"><a href="/${lang}/solutions/ai-sop/">AI-SOP</a><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du?.industriesTitle || "Industries")}</a><a href="/${lang}/#about">${esc(ui.about)}</a></nav>
       <div class="nav-actions"><label class="language-picker"><span>🌐</span><select data-language aria-label="Language">${languageOptions(lang,availableLanguages)}</select></label><a class="header-cta" href="/${lang}/contact/">${esc(ui.contact)}</a></div>
     </div>
   </header>`;
@@ -618,7 +618,7 @@ function solutionsIndexPage(lang, dict) {
   const briefCards=overview.briefItems.map((item,index)=>`<article><span>0${index+1}</span><strong>${esc(item)}</strong></article>`).join("");
   const guide=AUTOMATION_GUIDE[lang];
   const guideLink=guide ? `<section class="section guide-callout"><div class="shell"><span class="eyebrow">${esc(guide.eyebrow)}</span><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p><a class="btn btn-primary" href="/${lang}/resources/${AUTOMATION_GUIDE_SLUG}/">${esc(lang==="zh-cn"?"查看项目清单":"Read the project checklist")} →</a></div></section>` : "";
-  const body=`<section class="library-hero"><div class="shell"><span class="eyebrow">SOLUTIONS</span><h1>${esc(du.solutionsTitle)}</h1><p>${esc(du.solutionsIntro)}</p></div></section><section class="section cases-section"><div class="shell"><div class="case-grid library-grid">${cards}</div></div></section>${topicCallout(lang)}<section class="section detail-scope"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.eyebrow)}</span><h2>${esc(overview.title)}</h2></div><p>${esc(overview.intro)}</p></div><div class="detail-cap-grid detail-cap-grid-four">${integrationCards}</div></div></section><section class="section process-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.briefEyebrow)}</span><h2>${esc(overview.briefTitle)}</h2></div><p>${esc(overview.briefIntro)}</p></div><div class="process-grid">${briefCards}</div></div></section>${guideLink}`;
+  const body=`${aiSopFeature(lang)}<section class="library-hero"><div class="shell"><span class="eyebrow">SOLUTIONS</span><h1>${esc(du.solutionsTitle)}</h1><p>${esc(du.solutionsIntro)}</p></div></section><section class="section cases-section"><div class="shell"><div class="case-grid library-grid">${cards}</div></div></section>${topicCallout(lang)}<section class="section detail-scope"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.eyebrow)}</span><h2>${esc(overview.title)}</h2></div><p>${esc(overview.intro)}</p></div><div class="detail-cap-grid detail-cap-grid-four">${integrationCards}</div></div></section><section class="section process-section"><div class="shell"><div class="section-head"><div><span class="eyebrow">${esc(overview.briefEyebrow)}</span><h2>${esc(overview.briefTitle)}</h2></div><p>${esc(overview.briefIntro)}</p></div><div class="process-grid">${briefCards}</div></div></section>${guideLink}`;
   return shellPage({lang,title:du.solutionsTitle,description:du.solutionsIntro,canonicalPath:"solutions/",body,dict,ui});
 }
 
@@ -854,6 +854,131 @@ async function handleInquiry(request, env) {
   }
 }
 
+
+const AISOP_COPY = {
+  "en": [
+    "AI-SOP | Visual process verification",
+    "Check assembly steps as they happen.",
+    "Configure work instructions, recognize visible actions and parts, evaluate step order and count, and retain evidence at the workstation.",
+    "Explore AI-SOP",
+    "Discuss a pilot",
+    "Process verification",
+    "SOP authoring and version control|Action and part recognition|Step order, count and region rules|Tool and PLC feedback integration|Execution records and exception evidence",
+    "Typical applications",
+    "Manual assembly, battery pack assembly, electronics, wiring harnesses, electrical cabinets and inspection stations.",
+    "A practical pilot",
+    "Start with one workstation and a defined set of steps. Collect representative recordings, agree acceptance metrics, validate on independent samples and review exceptions before expanding.",
+    "Demonstration boundary",
+    "Camera evidence cannot independently certify hidden defects, torque or safety-critical conditions. Model performance and hardware interfaces require project-specific validation."
+  ],
+  "zh-cn": [
+    "AI-SOP｜视觉工序防错",
+    "在操作发生时，核验关键工序。",
+    "配置作业指导书，识别可见动作及部件，判断步骤顺序与次数，并在工位保留执行证据。",
+    "了解 AI-SOP",
+    "咨询试点",
+    "工序核验",
+    "SOP 编排与版本管理|动作与部件识别|步骤顺序、次数及区域规则|工具与 PLC 反馈集成|执行记录及异常留证",
+    "典型应用",
+    "人工装配、电池包、电子制造、线束装配、电气柜与检测工位。",
+    "单工位试点",
+    "从一个工位与明确的步骤开始。采集代表性视频，约定验收指标，使用独立样本验证并复核异常，再逐步扩展。",
+    "技术边界",
+    "视觉证据不能独立证明隐藏缺陷、扭矩或安全关键条件。模型性能及硬件接口须按项目验证。"
+  ],
+  "zh-tw": [
+    "AI-SOP｜視覺工序防錯",
+    "在操作發生時，核驗關鍵工序。",
+    "設定作業指導書，辨識可見動作及零件，判斷步驟順序與次數，並在工位保留執行證據。",
+    "了解 AI-SOP",
+    "洽詢試點",
+    "工序核驗",
+    "SOP 編排與版本管理|動作與零件辨識|步驟順序、次數及區域規則|工具與 PLC 回饋整合|執行記錄與異常留證",
+    "典型應用",
+    "人工組裝、電池包、電子製造、線束組裝、電氣櫃及檢測工位。",
+    "單工位試點",
+    "從一個工位與明確步驟開始，收集代表性影片、約定驗收指標，以獨立樣本驗證並複核異常，再逐步擴展。",
+    "技術邊界",
+    "視覺證據不能獨立證明隱藏缺陷、扭矩或安全關鍵條件。模型效能及硬體介面須按專案驗證。"
+  ],
+  "ja": [
+    "AI-SOP | 画像による工程検証",
+    "作業中に重要な工程を確認。",
+    "作業手順を設定し、見える動作や部品を認識。順序や回数を照合し、作業証跡を保存します。",
+    "AI-SOP の詳細",
+    "試験導入の相談",
+    "工程検証",
+    "SOP 作成と版管理|動作・部品認識|順序・回数・領域ルール|工具・PLC の連携|実行記録と異常証跡",
+    "主な用途",
+    "手作業組立、バッテリーパック、電子機器、ワイヤーハーネス、制御盤、検査工程。",
+    "単一工程での試験導入",
+    "対象工程を決め、代表動画を収集し、合格基準を合意。独立サンプルによる検証と異常の確認後に展開します。",
+    "技術上の制約",
+    "映像のみでは内部欠陥、トルク、安全上重要な条件を証明できません。性能と機器接続は案件ごとに検証します。"
+  ],
+  "es": [
+    "AI-SOP | Verificación visual de procesos",
+    "Compruebe las operaciones durante el montaje.",
+    "Configure instrucciones, reconozca acciones y piezas visibles, evalúe el orden y los recuentos, y conserve evidencias en el puesto.",
+    "Conocer AI-SOP",
+    "Consultar un piloto",
+    "Verificación del proceso",
+    "Edición y versiones de SOP|Reconocimiento de acciones y piezas|Reglas de orden, recuento y región|Integración con herramientas y PLC|Registros y evidencias de excepciones",
+    "Aplicaciones típicas",
+    "Montaje manual, baterías, electrónica, cableado, armarios eléctricos y puestos de inspección.",
+    "Piloto en un puesto",
+    "Defina las operaciones, recopile vídeos representativos y acuerde criterios de aceptación. Valide con muestras independientes antes de ampliar.",
+    "Límites técnicos",
+    "La imagen no certifica defectos ocultos, par de apriete ni condiciones de seguridad. El rendimiento y las interfaces deben validarse por proyecto."
+  ],
+  "pt": [
+    "AI-SOP | Verificação visual de processos",
+    "Verifique as operações durante a montagem.",
+    "Configure instruções, reconheça ações e peças visíveis, avalie a sequência e as contagens e guarde evidências no posto.",
+    "Conhecer AI-SOP",
+    "Consultar um piloto",
+    "Verificação do processo",
+    "Edição e versões de SOP|Reconhecimento de ações e peças|Regras de sequência, contagem e região|Integração com ferramentas e PLC|Registos e evidências de exceções",
+    "Aplicações típicas",
+    "Montagem manual, baterias, eletrónica, cablagem, quadros elétricos e postos de inspeção.",
+    "Piloto num posto",
+    "Defina operações, recolha vídeos representativos e acorde critérios de aceitação. Valide com amostras independentes antes de expandir.",
+    "Limites técnicos",
+    "As imagens não certificam defeitos ocultos, binário de aperto ou condições de segurança. O desempenho e as interfaces exigem validação por projeto."
+  ],
+  "ru": [
+    "AI-SOP | Визуальная проверка процессов",
+    "Проверяйте операции во время сборки.",
+    "Настраивайте инструкции, распознавайте видимые действия и детали, проверяйте порядок и количество операций, сохраняйте подтверждающие записи.",
+    "Подробнее об AI-SOP",
+    "Обсудить пилот",
+    "Проверка процесса",
+    "Редактор и версии SOP|Распознавание действий и деталей|Правила порядка, количества и зон|Интеграция с инструментами и ПЛК|Записи выполнения и отклонений",
+    "Типовые применения",
+    "Ручная сборка, аккумуляторы, электроника, жгуты проводов, электрические шкафы и контрольные посты.",
+    "Пилот на одном посту",
+    "Определите операции, соберите типовые видео и согласуйте критерии приёмки. Проверьте на независимых данных перед масштабированием.",
+    "Технические ограничения",
+    "Видео не подтверждает скрытые дефекты, момент затяжки или безопасность. Характеристики и интерфейсы проверяются для каждого проекта."
+  ]
+};
+function aiSopFeature(lang, full=false) {
+ const [label,title,desc,learn,pilot,cap,items,apps,applications,pilotTitle,pilotText,boundary,boundaryText]=AISOP_COPY[lang];
+ const heading=full?"h1":"h2";
+ const path="/"+lang+"/solutions/ai-sop/";
+ return `<section id="ai-sop" class="section" style="background:#102c3a;color:#f5fafb;padding:clamp(38px,6vw,85px) 0">
+ <div class="shell" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px;align-items:center">
+ <div><span class="eyebrow" style="color:#7de0d1">FEATURED PRODUCT · ${esc(label)}</span><${heading} style="color:white;font-size:clamp(32px,4.8vw,58px);line-height:1.12;margin:16px 0">${esc(title)}</${heading}><p style="color:#d4e7ea;font-size:1.12rem;max-width:58ch">${esc(desc)}</p><div class="hero-actions" style="margin-top:25px">${full?"":'<a class="btn btn-primary" href="'+path+'">'+esc(learn)+' →</a>'}<a class="btn btn-light" href="/${lang}/contact/">${esc(pilot)}</a></div></div>
+ <div style="border:1px solid #476674;padding:25px;background:#173c49"><span style="color:#8ce6d8;font-size:.78rem;letter-spacing:.12em">AI-SOP / PROCESS WORKFLOW</span><div style="display:grid;gap:8px;margin:18px 0">${items.split("|").map((x,i)=>`<div style="padding:12px 14px;border-left:3px solid #7de0d1;background:#214b58;display:flex;gap:13px;align-items:center"><strong style="color:#9ee6da">0${i+1}</strong><span style="color:white">${esc(x)}</span></div>`).join("")}</div></div>
+ </div></section>`;
+}
+function aiSopPage(lang,dict) {
+ const [label,title,desc,learn,pilot,cap,items,apps,applications,pilotTitle,pilotText,boundary,boundaryText]=AISOP_COPY[lang];
+ const ui=UI[lang];
+ const body=aiSopFeature(lang,true)+`<section class="section detail-scope"><div class="shell"><div class="section-head"><h2>${esc(cap)}</h2></div><div class="detail-cap-grid">${items.split("|").map((x,i)=>`<article><span>0${i+1}</span><h3>${esc(x)}</h3></article>`).join("")}</div></div></section><section class="section"><div class="shell"><h2>${esc(apps)}</h2><p>${esc(applications)}</p><h2 style="margin-top:32px">${esc(pilotTitle)}</h2><p>${esc(pilotText)}</p><div style="margin-top:28px;padding:20px;border-left:4px solid #197d83;background:#eff5f5;color:#193541"><strong>${esc(boundary)}</strong><p>${esc(boundaryText)}</p></div><a class="btn btn-primary" style="margin-top:25px" href="/${lang}/contact/">${esc(pilot)} →</a></div></section>`;
+ return shellPage({lang,title:label,description:desc,canonicalPath:"solutions/ai-sop/",body,dict,ui});
+}
+
 async function homePage(request, env, lang, dict) {
   const assetReq = new Request(new URL("/index.html", request.url), request);
   const baseRes = await env.ASSETS.fetch(assetReq);
@@ -866,6 +991,8 @@ async function homePage(request, env, lang, dict) {
   const socialTags = `<meta property="og:site_name" content="Zhuhai Xiaodu Intelligent Technology"><meta property="og:type" content="website"><meta property="og:title" content="${esc(dict.meta.title)}"><meta property="og:description" content="${esc(searchDescription)}"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="${ogLocale}"><meta property="og:image" content="${esc(socialImage)}"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="${esc(dict.meta.title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(dict.meta.title)}"><meta name="twitter:description" content="${esc(searchDescription)}"><meta name="twitter:image" content="${esc(socialImage)}"><meta name="twitter:image:alt" content="${esc(dict.meta.title)}">`;
   return new HTMLRewriter()
     .on("html",{element(e){e.setAttribute("lang",LANGS[lang].asset)}})
+    .on("main",{element(e){e.prepend(aiSopFeature(lang),{html:true})}})
+    .on("nav.main-nav",{element(e){e.prepend(`<a href="/${lang}/solutions/ai-sop/">AI-SOP</a>`,{html:true})}})
     .on("head",{element(e){e.append(links,{html:true});e.append(`${socialTags}<script type="application/ld+json">${sitePageJsonLd(lang,dict.meta.title,searchDescription,canonical)}</script>`,{html:true})}})
     .on("title",{element(e){e.setInnerContent(dict.meta.title)}})
     .on('meta[name="description"]',{element(e){e.setAttribute("content",searchDescription)}})
@@ -880,6 +1007,7 @@ function sitemap() {
     urls.push(`${BASE}/${lang}/`);
     urls.push(`${BASE}/${lang}/contact/`);
     urls.push(`${BASE}/${lang}/solutions/`);
+    urls.push(`${BASE}/${lang}/solutions/ai-sop/`);
     urls.push(`${BASE}/${lang}/cases/`);
     urls.push(`${BASE}/${lang}/industries/`);
     if (AUTOMATION_GUIDE[lang]) urls.push(`${BASE}/${lang}/resources/${AUTOMATION_GUIDE_SLUG}/`);
@@ -892,6 +1020,7 @@ function sitemap() {
   const refreshed="2026-11-30";
   const updatedAt=(url)=>{
     const path=new URL(url).pathname;
+    if(/\/solutions\/ai-sop\/$/.test(path) || /^\/(zh-cn|zh-tw|en|ja|es|pt|ru)\/$/.test(path)) return "2026-12-07";
     if(/\/solutions\/robotic-workstation\/$/.test(path)) return refreshed;
     if(/\/industries\/laboratory-automation\/$/.test(path)) return refreshed;
     if(/\/solutions\/(robotic-automation|automated-sampling-lab)\/$/.test(path)) return refreshed;
@@ -966,6 +1095,7 @@ export default {
 
     const solutionMatch=rest.match(/^solutions\/([^/]+)$/);
     if(solutionMatch){
+      if(solutionMatch[1]==="ai-sop") return new Response(aiSopPage(lang,dict),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300"}});
       if(solutionMatch[1]===WORKSTATION_SLUG) return new Response(workstationPage(lang,dict),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
       const item=SOLUTIONS.find(x=>x.slug===solutionMatch[1]);
       if(item) return new Response(solutionPage(lang,dict,item),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
