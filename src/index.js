@@ -1,3 +1,4 @@
+import aiSop from "./ai-sop.js";
 import { AUTOMATION_GUIDE, AUTOMATION_GUIDE_SLUG } from "./industrial-automation-guide.js";
 import { SOLUTION_OVERVIEW } from "./industrial-automation-overview.js";
 import { LABORATORY_PAGES, TOPIC_CALLOUT, TOPIC_READINGS, WORKSTATION_PAGES, WORKSTATION_SLUG } from "./topic-pages.js";
@@ -367,7 +368,7 @@ function header(lang, ui, dict, availableLanguages = Object.keys(LANGS)) {
     <div class="header-top"><div class="shell header-top-inner"><span>${esc(ui.global)}</span><div class="header-contact"><a href="tel:+8613923387986">Nicole · ${esc(ui.phoneLabel)}: 13923387986</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div></div>
     <div class="shell nav-shell detail-nav-shell">
       <a class="brand" href="/${lang}/"><span class="brand-mark">XD</span><span class="brand-copy"><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small></span></a>
-      <nav class="detail-nav"><a href="/${lang}/solutions/ai-sop/">AI-SOP</a><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du?.industriesTitle || "Industries")}</a><a href="/${lang}/#about">${esc(ui.about)}</a></nav>
+      <nav class="detail-nav"><a href="/ai-sop/">AI-SOP</a><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du?.industriesTitle || "Industries")}</a><a href="/${lang}/#about">${esc(ui.about)}</a></nav>
       <div class="nav-actions"><label class="language-picker"><span>🌐</span><select data-language aria-label="Language">${languageOptions(lang,availableLanguages)}</select></label><a class="header-cta" href="/${lang}/contact/">${esc(ui.contact)}</a></div>
     </div>
   </header>`;
@@ -965,11 +966,11 @@ const AISOP_COPY = {
 function aiSopFeature(lang, full=false) {
  const [label,title,desc,learn,pilot,cap,items,apps,applications,pilotTitle,pilotText,boundary,boundaryText]=AISOP_COPY[lang];
  const heading=full?"h1":"h2";
- const path="/"+lang+"/solutions/ai-sop/";
+ const path="/ai-sop/";
  return `<section id="ai-sop" class="section" style="background:#102c3a;color:#f5fafb;padding:clamp(38px,6vw,85px) 0">
  <div class="shell" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px;align-items:center">
  <div><span class="eyebrow" style="color:#7de0d1">FEATURED PRODUCT · ${esc(label)}</span><${heading} style="color:white;font-size:clamp(32px,4.8vw,58px);line-height:1.12;margin:16px 0">${esc(title)}</${heading}><p style="color:#d4e7ea;font-size:1.12rem;max-width:58ch">${esc(desc)}</p><div class="hero-actions" style="margin-top:25px">${full?"":'<a class="btn btn-primary" href="'+path+'">'+esc(learn)+' →</a>'}<a class="btn btn-light" href="/${lang}/contact/">${esc(pilot)}</a></div></div>
- <div style="border:1px solid #476674;padding:25px;background:#173c49"><span style="color:#8ce6d8;font-size:.78rem;letter-spacing:.12em">AI-SOP / PROCESS WORKFLOW</span><div style="display:grid;gap:8px;margin:18px 0">${items.split("|").map((x,i)=>`<div style="padding:12px 14px;border-left:3px solid #7de0d1;background:#214b58;display:flex;gap:13px;align-items:center"><strong style="color:#9ee6da">0${i+1}</strong><span style="color:white">${esc(x)}</span></div>`).join("")}</div></div>
+ <div style="border:1px solid #59706e;padding:12px;background:#253b3f;border-radius:9px"><a href="/ai-sop/vision-demo"><img src="/ai-sop/media/process-5.jpg" alt="AI-SOP mechanical assembly process verification" style="width:100%;height:auto;display:block;border-radius:3px"></a><div style="display:flex;gap:15px;flex-wrap:wrap;margin:14px 8px 5px"><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/vision-demo">11 application videos →</a><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/#process-demo">Interactive demo →</a><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/brochure.pdf">PDF brochure ↓</a></div></div>
  </div></section>`;
 }
 function aiSopPage(lang,dict) {
@@ -992,7 +993,7 @@ async function homePage(request, env, lang, dict) {
   return new HTMLRewriter()
     .on("html",{element(e){e.setAttribute("lang",LANGS[lang].asset)}})
     .on("main",{element(e){e.prepend(aiSopFeature(lang),{html:true})}})
-    .on("nav.main-nav",{element(e){e.prepend(`<a href="/${lang}/solutions/ai-sop/">AI-SOP</a>`,{html:true})}})
+    .on("nav.main-nav",{element(e){e.prepend(`<a href="/ai-sop/">AI-SOP</a>`,{html:true})}})
     .on("head",{element(e){e.append(links,{html:true});e.append(`${socialTags}<script type="application/ld+json">${sitePageJsonLd(lang,dict.meta.title,searchDescription,canonical)}</script>`,{html:true})}})
     .on("title",{element(e){e.setInnerContent(dict.meta.title)}})
     .on('meta[name="description"]',{element(e){e.setAttribute("content",searchDescription)}})
@@ -1002,12 +1003,11 @@ async function homePage(request, env, lang, dict) {
 }
 
 function sitemap() {
-  const urls=[];
+  const urls=["/","/ai-sop/","/ai-sop/privacy","/ai-sop/solutions/ev-battery","/ai-sop/solutions/automotive","/ai-sop/solutions/wiring-harness","/ai-sop/solutions/electronics","/ai-sop/solutions/electrical-cabinets","/ai-sop/solutions/spatial-guidance","/ai-sop/vision-demo","/ai-sop/specifications","/ai-sop/pilot","/ai-sop/roi","/ai-sop/resources","/ai-sop/resources/aoi","/ai-sop/resources/digital-sop","/ai-sop/resources/retrofit","/ai-sop/resources/fastening"].map(x=>BASE+x);
   for(const lang of Object.keys(LANGS)){
     urls.push(`${BASE}/${lang}/`);
     urls.push(`${BASE}/${lang}/contact/`);
     urls.push(`${BASE}/${lang}/solutions/`);
-    urls.push(`${BASE}/${lang}/solutions/ai-sop/`);
     urls.push(`${BASE}/${lang}/cases/`);
     urls.push(`${BASE}/${lang}/industries/`);
     if (AUTOMATION_GUIDE[lang]) urls.push(`${BASE}/${lang}/resources/${AUTOMATION_GUIDE_SLUG}/`);
@@ -1041,13 +1041,15 @@ function sitemap() {
 export default {
   async fetch(request, env) {
     const url=new URL(request.url);
-    if(url.hostname==="www.xiaodu.tech" || url.protocol!=="https:" || url.pathname==="/"){
+    if(url.hostname==="www.xiaodu.tech" || url.protocol!=="https:"){
       if(url.hostname==="www.xiaodu.tech") url.hostname="xiaodu.tech";
       url.protocol="https:";
-      if(url.pathname==="/") url.pathname="/zh-cn/";
       return Response.redirect(url.toString(),308);
     }
     const path=url.pathname;
+    if(path==="/") return aiSop.fetch(new Request(new URL("/ai-sop/",request.url),request),env);
+    if(path==="/ai-sop") return Response.redirect(`${BASE}/ai-sop/`,308);
+    if(path.startsWith("/ai-sop/")) return aiSop.fetch(request,env);
 
     if(path==="/__health") return Response.json({
       ok:true,
@@ -1095,7 +1097,7 @@ export default {
 
     const solutionMatch=rest.match(/^solutions\/([^/]+)$/);
     if(solutionMatch){
-      if(solutionMatch[1]==="ai-sop") return new Response(aiSopPage(lang,dict),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300"}});
+      if(solutionMatch[1]==="ai-sop") return Response.redirect(`${BASE}/ai-sop/`,301);
       if(solutionMatch[1]===WORKSTATION_SLUG) return new Response(workstationPage(lang,dict),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
       const item=SOLUTIONS.find(x=>x.slug===solutionMatch[1]);
       if(item) return new Response(solutionPage(lang,dict,item),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
