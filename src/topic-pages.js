@@ -77,7 +77,7 @@ export const WORKSTATION_PAGES = {
       { label: "Precision manufacturing", path: manufacturing },
       { label: "Laboratory automation", path: lab },
       { label: "Project checklist", path: checklist },
-      { label: "Contact Nicole", path: contact }
+      { label: "Contact Yusuf", path: contact }
     ]
   },
   "zh-cn": {
@@ -140,7 +140,7 @@ export const WORKSTATION_PAGES = {
       { label: "精密制造", path: manufacturing },
       { label: "实验室自动化", path: lab },
       { label: "项目需求清单", path: checklist },
-      { label: "联系 Nicole", path: contact }
+      { label: "联系 Yusuf", path: contact }
     ]
   },
   "zh-tw": {
@@ -202,7 +202,7 @@ export const WORKSTATION_PAGES = {
       { label: "客製設備與產線整合", path: equipment },
       { label: "精密製造", path: manufacturing },
       { label: "實驗室自動化", path: lab },
-      { label: "聯絡 Nicole", path: contact }
+      { label: "聯絡 Yusuf", path: contact }
     ]
   },
   ja: {
@@ -264,7 +264,7 @@ export const WORKSTATION_PAGES = {
       { label: "専用設備・ライン統合", path: equipment },
       { label: "精密製造", path: manufacturing },
       { label: "ラボ自動化", path: lab },
-      { label: "Nicole に連絡", path: contact }
+      { label: "Yusuf に連絡", path: contact }
     ]
   },
   es: {
@@ -326,7 +326,7 @@ export const WORKSTATION_PAGES = {
       { label: "Integración de equipos", path: equipment },
       { label: "Manufactura de precisión", path: manufacturing },
       { label: "Automatización de laboratorio", path: lab },
-      { label: "Contactar con Nicole", path: contact }
+      { label: "Contactar con Yusuf", path: contact }
     ]
   },
   pt: {
@@ -388,7 +388,7 @@ export const WORKSTATION_PAGES = {
       { label: "Integração de equipamentos", path: equipment },
       { label: "Manufatura de precisão", path: manufacturing },
       { label: "Automação de laboratório", path: lab },
-      { label: "Falar com Nicole", path: contact }
+      { label: "Falar com Yusuf", path: contact }
     ]
   },
   ru: {
@@ -450,7 +450,7 @@ export const WORKSTATION_PAGES = {
       { label: "Интеграция оборудования", path: equipment },
       { label: "Точное производство", path: manufacturing },
       { label: "Лабораторная автоматизация", path: lab },
-      { label: "Связаться с Nicole", path: contact }
+      { label: "Связаться с Yusuf", path: contact }
     ]
   }
 };
@@ -516,7 +516,7 @@ export const LABORATORY_PAGES = {
       { label: "Industrial software and data", path: software },
       { label: "Robotic automation", path: robotics },
       { label: "Project checklist", path: checklist },
-      { label: "Contact Nicole", path: contact }
+      { label: "Contact Yusuf", path: contact }
     ]
   },
   "zh-cn": {
@@ -579,7 +579,7 @@ export const LABORATORY_PAGES = {
       { label: "工业软件与数据", path: software },
       { label: "机器人自动化", path: robotics },
       { label: "项目需求清单", path: checklist },
-      { label: "联系 Nicole", path: contact }
+      { label: "联系 Yusuf", path: contact }
     ]
   },
   "zh-tw": {
@@ -641,7 +641,7 @@ export const LABORATORY_PAGES = {
       { label: "煤炭與礦物取製樣示意情境", path: coalCase },
       { label: "工業軟體與資料", path: software },
       { label: "機器人自動化", path: robotics },
-      { label: "聯絡 Nicole", path: contact }
+      { label: "聯絡 Yusuf", path: contact }
     ]
   },
   ja: {
@@ -703,7 +703,7 @@ export const LABORATORY_PAGES = {
       { label: "石炭・鉱物サンプリングの例", path: coalCase },
       { label: "産業ソフトウェアとデータ", path: software },
       { label: "ロボット自動化", path: robotics },
-      { label: "Nicole に連絡", path: contact }
+      { label: "Yusuf に連絡", path: contact }
     ]
   },
   es: {
@@ -765,7 +765,7 @@ export const LABORATORY_PAGES = {
       { label: "Escenario de muestreo de carbón y minerales", path: coalCase },
       { label: "Software industrial y datos", path: software },
       { label: "Automatización robótica", path: robotics },
-      { label: "Contactar con Nicole", path: contact }
+      { label: "Contactar con Yusuf", path: contact }
     ]
   },
   pt: {
@@ -827,7 +827,7 @@ export const LABORATORY_PAGES = {
       { label: "Cenário de amostragem de carvão e minerais", path: coalCase },
       { label: "Software industrial e dados", path: software },
       { label: "Automação robótica", path: robotics },
-      { label: "Falar com Nicole", path: contact }
+      { label: "Falar com Yusuf", path: contact }
     ]
   },
   ru: {
@@ -889,7 +889,7 @@ export const LABORATORY_PAGES = {
       { label: "Сценарий отбора проб угля и минералов", path: coalCase },
       { label: "Промышленное ПО и данные", path: software },
       { label: "Роботизация", path: robotics },
-      { label: "Связаться с Nicole", path: contact }
+      { label: "Связаться с Yusuf", path: contact }
     ]
   }
 };

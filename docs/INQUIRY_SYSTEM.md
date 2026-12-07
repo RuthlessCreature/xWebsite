@@ -24,14 +24,14 @@ The Worker:
 4. Limits automatic-email attachments to 4 MiB total.
 5. Generates a unique ID in the format `XD-YYYYMMDD-XXXXXXXX`.
 6. Builds a normalized project summary.
-7. If an `EMAIL` binding exists, emails the inquiry and attachments to the verified EMAIL destination. The public site still tells the customer to write to Nicole.
+7. If an `EMAIL` binding exists, emails the inquiry and attachments to the verified EMAIL destination. The public site still tells the customer to write to Yusuf.
 8. If a `DB` D1 binding exists, archives the normalized inquiry record.
 9. If Email Service is not configured, returns a prefilled `mailto:` fallback so the customer can still complete the inquiry.
 
 ## Contact destination
 
-Nicole<br>
-Phone / WeChat: 13923387986<br>
+Yusuf<br>
+Phone: +86 13242694270<br>
 abd.yusuf.ibrahim.mustafa@gmail.com
 
 ## Enable automatic email delivery

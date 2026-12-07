@@ -26,7 +26,10 @@ Project scope, suitability, schedule and pricing depend on the production proces
 
 ## Contact
 
-Nicole  
-Phone / WeChat: 13923387986  
-Business email: contact@xiaodu.tech  
-Direct email: abd.yusuf.ibrahim.mustafa@gmail.com
+- Contact person: Yusuf
+- Phone: +86 13242694270
+- WhatsApp: https://wa.me/8613242694270
+- Telegram: https://t.me/+8613242694270
+- WeChat / Messenger: +86 13242694270
+- Business email: contact@xiaodu.tech
+- Direct email: abd.yusuf.ibrahim.mustafa@gmail.com

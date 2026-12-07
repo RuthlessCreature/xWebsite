@@ -18,7 +18,7 @@
 6. 五阶段交付流程
 7. 全球项目支持
 8. 公司介绍
-9. Nicole 项目联系入口
+9. Yusuf 项目联系入口
 
 ### 多语言
 
@@ -34,9 +34,9 @@
 
 ## Business Contact
 
-**Nicole**
+**Yusuf**
 
-- Phone / WeChat: 13923387986
+- Phone: +86 13242694270
 - Email: abd.yusuf.ibrahim.mustafa@gmail.com
 
 ## UI
@@ -154,7 +154,7 @@ Every project case is expanded into a full case-study sales page with:
 - delivery process
 - related solutions
 - multilingual FAQ
-- direct Nicole project CTA
+- direct Yusuf project CTA
 
 Current localized SEO page count: **168 pages** across 7 languages.
 

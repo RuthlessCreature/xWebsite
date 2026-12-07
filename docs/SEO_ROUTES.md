@@ -66,8 +66,8 @@ The current indexable URL count is in the section below.
 
 Every detail page includes direct contact paths to:
 
-Nicole<br>
-Phone / WeChat: 13923387986<br>
+Yusuf<br>
+Phone: +86 13242694270<br>
 abd.yusuf.ibrahim.mustafa@gmail.com
 
 

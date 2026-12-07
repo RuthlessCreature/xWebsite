@@ -89,7 +89,7 @@
     }catch(error){
       result.hidden=false;
       result.className="inquiry-result error";
-      result.textContent="Submission failed. Please email Nicole directly at abd.yusuf.ibrahim.mustafa@gmail.com, or reach Nicole by phone / WeChat at 13923387986.";
+      result.textContent="Submission failed. Please email Yusuf directly at abd.yusuf.ibrahim.mustafa@gmail.com, or reach Yusuf by phone at +86 13242694270.";
     }finally{
       if(submit){
         submit.disabled=false;
