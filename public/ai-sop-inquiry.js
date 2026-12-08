@@ -1,9 +1,9 @@
 const form = document.getElementById("lead-form");
 const status = document.getElementById("lead-status");
+const button = form.querySelector("button[type=submit]");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = form.querySelector("button[type=submit]");
   button.disabled = true;
   status.textContent = "Submitting request…";
   try {
@@ -33,3 +33,4 @@ form.addEventListener("submit", async (event) => {
     button.disabled = false;
   }
 });
+button.disabled = false;

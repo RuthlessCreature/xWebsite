@@ -154,6 +154,8 @@ export default {
     const canonical = aiSopPageUrl(path);
     const structuredData = pageJsonLd("en", title, description, canonical);
     const html = page.replace(/<title>.*?<\/title>/, "<title>" + title + "</title>")
+      .replace('<form class="form" id="lead-form">', '<form class="form" id="lead-form" method="post" action="/ai-sop/api/inquiries"><noscript><p>Email <a href="mailto:contact@xiaodu.tech">contact@xiaodu.tech</a> to submit a project request.</p></noscript>')
+      .replace('<button class="button full" type="submit">Submit project request', '<button class="button full" type="submit" disabled>Submit project request')
       .replace(/<table class="spec-table">[\s\S]*?<\/table>/, (table) => '<div class="spec-table-scroll" role="region" aria-label="Deployment and interface specifications" tabindex="0">' + table + "</div>")
       .replace("</head>", '<link rel="stylesheet" href="/ai-sop-refinements.css"><script type="application/ld+json">' + structuredData + "</script></head>");
     return new Response(html, { headers });
