@@ -33,22 +33,22 @@
         </span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" data-menu-toggle>
+      <button class="menu-toggle" type="button" aria-label="菜单" data-i18n-label="nav.menu" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="main-nav" data-nav>
+      <nav class="main-nav" id="main-nav" data-nav>
         <a href="#solutions" data-i18n="nav.solutions">解决方案</a>
-        <a href="#cases" data-i18n="nav.cases">项目案例</a>
+        <a href="#cases" data-i18n="nav.cases">项目示例</a>
         <a href="#process" data-i18n="nav.process">交付流程</a>
         <a href="#about" data-i18n="nav.about">关于我们</a>
-        <a href="#contact" data-i18n="nav.contact">联系我们</a>
+        <a data-route="contact" href="/zh-cn/contact/" data-i18n="nav.contact">联系我们</a>
       </nav>
 
       <div class="nav-actions">
-        <label class="language-picker" aria-label="Language">
+        <label class="language-picker">
           <span>🌐</span>
-          <select data-language>
+          <select data-language aria-label="语言" data-i18n-label="nav.language">
             <option value="zh-CN">简中</option>
             <option value="zh-TW">繁中</option>
             <option value="en">EN</option>
@@ -74,7 +74,7 @@
           <p data-i18n="hero.desc">我们为制造、矿业、实验室和物流客户提供机器人、机器视觉、自动取制样、工业软件与系统集成服务。从中国出发，面向全球项目。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" data-route="contact" href="/zh-cn/contact/"><span data-i18n="hero.cta1">告诉我们你的项目</span><b>→</b></a>
-            <a class="btn btn-ghost" href="#cases" data-i18n="hero.cta2">查看项目案例</a>
+            <a class="btn btn-ghost" href="#cases" data-i18n="hero.cta2">查看项目示例</a>
           </div>
           <div class="hero-proof">
             <div><strong data-i18n="hero.proof1.title">一站式交付</strong><span data-i18n="hero.proof1.text">方案、研发、集成、调试、验收</span></div>
@@ -248,10 +248,10 @@
       <div class="shell">
         <div class="section-head cases-head">
           <div>
-            <span class="eyebrow" data-i18n="cases.eyebrow">PROJECT CASES</span>
-            <h2 data-i18n="cases.title">项目案例</h2>
+            <span class="eyebrow" data-i18n="cases.eyebrow">系统范围示例</span>
+            <h2 data-i18n="cases.title">项目示例</h2>
           </div>
-          <p data-i18n="cases.desc">按行业、场景与海外市场呈现项目需求和交付方式。客户名称与敏感信息不公开展示。</p>
+          <p data-i18n="cases.desc">按行业介绍可能的系统范围与交付方式。配图为示意照片。</p>
         </div>
 
         <div class="case-feature-grid">

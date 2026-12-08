@@ -6,8 +6,10 @@
   "topline": "Automatización industrial · Entrega de proyectos globales",
   "companyName": "Zhuhai Xiaodu Intelligent Technology Co., Ltd.",
   "nav": {
+    "menu": "Menú",
+    "language": "Idioma",
     "solutions": "Soluciones",
-    "cases": "Proyectos",
+    "cases": "Ejemplos de proyecto",
     "process": "Entrega",
     "about": "Nosotros",
     "contact": "Contacto",
@@ -18,7 +20,7 @@
     "title": "Hacemos que los proyectos complejos de automatización funcionen de verdad",
     "desc": "Ofrecemos robótica, visión artificial, muestreo automatizado, software industrial e integración de sistemas para manufactura, minería, laboratorios y logística. Ingeniería desde China para proyectos internacionales.",
     "cta1": "Cuéntenos su proyecto",
-    "cta2": "Ver proyectos",
+    "cta2": "Ver ejemplos de proyecto",
     "proof1": {
       "title": "Entrega integral",
       "text": "Concepto, ingeniería, integración y puesta en marcha"
@@ -103,9 +105,9 @@
     }
   },
   "cases": {
-    "eyebrow": "Mercados internacionales",
-    "title": "Casos de proyecto",
-    "desc": "Mostramos necesidades y enfoques de entrega por industria, escenario y mercado. Los nombres de clientes y la información sensible no se publican."
+    "eyebrow": "Ejemplos de alcance",
+    "title": "Ejemplos de proyecto",
+    "desc": "Estos ejemplos ilustran alcances y enfoques de entrega para distintos sectores. Las imágenes son ilustrativas."
   },
   "case": {
     "1": {
@@ -221,7 +223,20 @@
     "p2": "Nos importa más que el proyecto funcione que vender un producto aislado: conexiones, ciclo, gestión de fallos, trazabilidad y mantenibilidad.",
     "p3": "Si su proyecto necesita recursos de la cadena de suministro china, un equipo de ingeniería y coordinación con una planta en el extranjero, podemos participar desde la fase conceptual."
   },
+  "aiSop": {
+    "productSite": "Ver el sitio del producto en inglés",
+    "videos": "Vídeos de aplicaciones (inglés)",
+    "demo": "Demostración interactiva (inglés)",
+    "brochure": "Folleto (PDF en inglés)",
+    "imageAlt": "Verificación de ensamblaje mecánico",
+    "learn": "Explorar AI-SOP"
+  },
   "contact": {
+    "fileError": "Seleccione hasta 5 archivos y un máximo de 4 MB en total.",
+    "fileTotal": "Total",
+    "inquiryError": "No pudimos enviar la consulta. Inténtelo de nuevo o use el correo y el teléfono indicados.",
+    "inquiryLabel": "Consulta de proyecto",
+    "inquiryFallback": "No pudimos enviar el correo automáticamente. Abra su aplicación de correo para enviar la consulta preparada.",
     "eyebrow": "Iniciar un proyecto",
     "title": "Envíenos fotos de planta, planos o requisitos.",
     "desc": "Primero evaluamos viabilidad, enfoque y riesgos; después pasamos a una propuesta formal. Cuanto antes conozcamos las restricciones reales, más rápido avanzará el proyecto.",

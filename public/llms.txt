@@ -14,6 +14,8 @@
 ## Primary pages
 
 - English home: https://xiaodu.tech/en/
+- AI-SOP product, demos and brochure (English): https://xiaodu.tech/ai-sop/
+- AI-SOP visual process verification (简体中文): https://xiaodu.tech/zh-cn/solutions/ai-sop/
 - English industrial automation solutions: https://xiaodu.tech/en/solutions/
 - Robotic workstation: https://xiaodu.tech/en/solutions/robotic-workstation/
 - 机器人工作站: https://xiaodu.tech/zh-cn/solutions/robotic-workstation/
@@ -21,7 +23,7 @@
 - Laboratory automation: https://xiaodu.tech/en/industries/laboratory-automation/
 - 实验室自动化: https://xiaodu.tech/zh-cn/industries/laboratory-automation/
 - Industries: https://xiaodu.tech/en/industries/
-- Project cases: https://xiaodu.tech/zh-cn/cases/
+- Illustrated project scopes: https://xiaodu.tech/zh-cn/cases/
 
 ## Guides and tools
 

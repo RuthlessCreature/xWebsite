@@ -25,6 +25,9 @@ Each language exposes:
 - 1 localized homepage
 - 6 solution pages
 - 8 project-case pages
+- 1 localized AI-SOP overview
+
+The root redirects to the full English AI-SOP product site at `/ai-sop/`. Each language stays available at its existing prefix, and `/[language]/solutions/ai-sop/` offers a localized product overview with links to the English demos and brochure.
 
 The current indexable URL count is in the section below.
 

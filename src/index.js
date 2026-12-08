@@ -1,4 +1,5 @@
-import aiSop from "./ai-sop.js";
+import aiSop, { aiSopPagePaths, aiSopPageUrl } from "./ai-sop.js";
+import { projectEmailAddress, sendProjectEmail } from "./project-email.js";
 import { AUTOMATION_GUIDE, AUTOMATION_GUIDE_SLUG } from "./industrial-automation-guide.js";
 import { SOLUTION_OVERVIEW } from "./industrial-automation-overview.js";
 import { LABORATORY_PAGES, TOPIC_CALLOUT, TOPIC_READINGS, WORKSTATION_PAGES, WORKSTATION_SLUG } from "./topic-pages.js";
@@ -366,8 +367,9 @@ function header(lang, ui, dict, availableLanguages = Object.keys(LANGS)) {
     <div class="header-top"><div class="shell header-top-inner"><span>${esc(ui.global)}</span><div class="header-contact"><a href="tel:+8613242694270">Yusuf · ${esc(ui.phoneLabel)}: +86 13242694270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div></div>
     <div class="shell nav-shell detail-nav-shell">
       <a class="brand" href="/${lang}/"><span class="brand-mark">XD</span><span class="brand-copy"><strong>${esc(dict.companyName)}</strong><small>Zhuhai Xiaodu Intelligent Technology Co., Ltd.</small></span></a>
-      <nav class="detail-nav"><a href="/ai-sop/">AI-SOP</a><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du?.industriesTitle || "Industries")}</a><a href="/${lang}/#about">${esc(ui.about)}</a></nav>
-      <div class="nav-actions"><label class="language-picker"><span>🌐</span><select data-language aria-label="Language">${languageOptions(lang,availableLanguages)}</select></label><a class="header-cta" href="/${lang}/contact/">${esc(ui.contact)}</a></div>
+      <button class="menu-toggle" type="button" aria-label="${esc(dict.nav.menu)}" aria-expanded="false" aria-controls="detail-nav" data-menu-toggle><span></span><span></span><span></span></button>
+      <nav class="detail-nav" id="detail-nav" data-nav><a href="/${lang}/solutions/ai-sop/">AI-SOP</a><a href="/${lang}/solutions/">${esc(ui.solutions)}</a><a href="/${lang}/cases/">${esc(ui.cases)}</a><a href="/${lang}/industries/">${esc(du.industriesTitle)}</a><a href="/${lang}/#about">${esc(ui.about)}</a><a href="/${lang}/contact/">${esc(ui.contact)}</a></nav>
+      <div class="nav-actions"><label class="language-picker"><span aria-hidden="true">🌐</span><select data-language aria-label="${esc(dict.nav.language)}">${languageOptions(lang,availableLanguages)}</select></label><a class="header-cta" href="/${lang}/contact/">${esc(ui.contact)}</a></div>
     </div>
   </header>`;
 }
@@ -376,7 +378,7 @@ function contact(lang, ui) {
   return `
   <section class="contact-section" id="contact">
     <div class="shell contact-layout">
-      <div class="contact-main"><span class="eyebrow light">${esc(ui.discuss)}</span><h2>${esc(ui.ctaTitle)}</h2><p>${esc(ui.ctaText)}</p><div class="contact-actions"><a class="btn btn-light" href="tel:+8613242694270">${esc(ui.contactYusuf)}</a><a class="btn btn-outline-light" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div>
+      <div class="contact-main"><span class="eyebrow light">${esc(ui.discuss)}</span><h2>${esc(ui.ctaTitle)}</h2><p>${esc(ui.ctaText)}</p><div class="contact-actions"><a class="btn btn-light" href="/${lang}/contact/">${esc(ui.contact)}</a><a class="btn btn-outline-light" href="tel:+8613242694270">${esc(ui.contactYusuf)}</a></div></div>
       <aside class="contact-person"><span class="contact-label">Business Contact</span><strong>Yusuf</strong><a href="tel:+8613242694270">${esc(ui.phoneLabel)}: +86 13242694270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></aside>
     </div>
   </section>`;
@@ -716,24 +718,25 @@ function inquiryPage(lang, dict) {
   const ui=UI[lang], q=INQUIRY_UI[lang];
   const body=`
   <section class="inquiry-hero"><div class="shell inquiry-hero-grid">
-    <div><span class="eyebrow">${esc(q.eyebrow)}</span><h1>${esc(q.title)}</h1><p>${esc(q.intro)}</p></div>
+    <div><span class="eyebrow">${esc(dict.contact.inquiryLabel)}</span><h1>${esc(q.title)}</h1><p>${esc(q.intro)}</p></div>
     <aside><span>${esc(q.direct)}</span><strong>Yusuf</strong><a href="tel:+8613242694270">${esc(ui.phoneLabel)}: +86 13242694270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a></aside>
   </div></section>
   <section class="section inquiry-section"><div class="shell inquiry-layout">
-    <form class="inquiry-form" data-inquiry-form
+    <form class="inquiry-form" method="post" action="/api/inquiry" enctype="multipart/form-data" data-inquiry-form
       data-required="${esc(q.required)}" data-sending="${esc(q.sending)}" data-success="${esc(q.success)}"
-      data-emailed="${esc(q.emailed)}" data-fallback="${esc(q.fallback)}" data-open-email="${esc(q.openEmail)}"
+      data-file-error="${esc(dict.contact.fileError)}" data-file-total="${esc(dict.contact.fileTotal)}" data-error="${esc(dict.contact.inquiryError)}"
+      data-emailed="${esc(q.emailed)}" data-fallback="${esc(dict.contact.inquiryFallback)}" data-open-email="${esc(q.openEmail)}"
       data-copy="${esc(q.copy)}" data-copied="${esc(q.copied)}" data-attach-note="${esc(q.attachNote)}" data-id-label="${esc(q.id)}">
       <input type="hidden" name="language" value="${esc(lang)}"><input type="hidden" name="sourcePage" value="/${esc(lang)}/contact/">
       <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <fieldset><legend><span>01</span>${esc(q.basics)}</legend><div class="form-grid">
-        <label><span>${esc(q.company)} *</span><input name="company" required maxlength="160"></label>
-        <label><span>${esc(q.name)} *</span><input name="name" required maxlength="120"></label>
-        <label><span>${esc(q.email)} *</span><input name="email" type="email" required maxlength="180"></label>
-        <label><span>${esc(q.phone)}</span><input name="phone" maxlength="120"></label>
-        <label><span>${esc(q.country)} *</span><input name="country" required maxlength="120"></label>
-        <label><span>${esc(q.contact)}</span><select name="preferredContact"><option>Email</option><option>WhatsApp</option><option>Phone</option><option>WeChat</option></select></label>
+        <label><span>${esc(q.company)} *</span><input name="company" autocomplete="organization" required maxlength="160"></label>
+        <label><span>${esc(q.name)} *</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label><span>${esc(q.email)} *</span><input name="email" type="email" autocomplete="email" required maxlength="180"></label>
+        <label><span>${esc(q.phone)}</span><input name="phone" type="tel" autocomplete="tel" maxlength="120"></label>
+        <label><span>${esc(q.country)} *</span><input name="country" autocomplete="country-name" required maxlength="120"></label>
+        <label><span>${esc(q.contact)}</span><select name="preferredContact"><option value="Email">${esc(q.email)}</option><option>WhatsApp</option><option>Telegram</option><option value="Phone">${esc(ui.phoneLabel)}</option><option value="WeChat">${lang.startsWith("zh-") ? "微信" : "WeChat"}</option><option>Messenger</option></select></label>
       </div></fieldset>
 
       <fieldset><legend><span>02</span>${esc(q.project)}</legend><div class="form-grid">
@@ -749,11 +752,11 @@ function inquiryPage(lang, dict) {
 
       <label class="consent-row"><input type="checkbox" name="consent" value="yes" required><span>${esc(q.consent)}</span></label>
       <button class="btn inquiry-submit" type="submit" data-submit>${esc(q.submit)} <b>→</b></button>
-      <div class="inquiry-result" data-result hidden></div>
+      <div class="inquiry-result" data-result role="status" aria-live="polite" hidden></div>
     </form>
 
     <aside class="inquiry-side">
-      <span class="eyebrow">DIRECT CONTACT</span><h2>Yusuf</h2>
+      <span class="eyebrow">${esc(ui.contact)}</span><h2>Yusuf</h2>
       <a href="tel:+8613242694270">${esc(ui.phoneLabel)}: +86 13242694270</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">${esc(ui.emailLabel)}: abd.yusuf.ibrahim.mustafa@gmail.com</a>
       <a href="https://wa.me/8613242694270">WhatsApp</a>
       <a href="https://t.me/+8613242694270">Telegram</a>
@@ -829,9 +832,7 @@ async function handleInquiry(request, env) {
         for(const file of rawFiles){
           attachments.push({content:await file.arrayBuffer(),filename:file.name,type:file.type||"application/octet-stream",disposition:"attachment"});
         }
-        const result=await env.EMAIL.send({
-          to:"abd.yusuf.ibrahim.mustafa@gmail.com",
-          from:{email:"inquiry@xiaodu.tech",name:"Xiaodu Project Inquiry"},
+        const result=await sendProjectEmail(env.EMAIL, {
           replyTo:{email,name},
           subject:`[${id}] ${projectType} — ${company} / ${country}`,
           text:summary,
@@ -847,7 +848,7 @@ async function handleInquiry(request, env) {
     const body=encodeURIComponent(summary+"\n\nSelected files must be attached manually if this email fallback is used.");
     return Response.json({
       ok:true,inquiryId:id,emailSent,archived,messageId,summary,
-      fallbackMailto:`mailto:abd.yusuf.ibrahim.mustafa@gmail.com?subject=${subject}&body=${body}`,
+      fallbackMailto:`mailto:${projectEmailAddress}?subject=${subject}&body=${body}`,
       files:fileMeta
     },{headers:{"cache-control":"no-store"}});
   }catch(e){
@@ -964,21 +965,22 @@ const AISOP_COPY = {
     "Видео не подтверждает скрытые дефекты, момент затяжки или безопасность. Характеристики и интерфейсы проверяются для каждого проекта."
   ]
 };
-function aiSopFeature(lang, full=false) {
- const [label,title,desc,learn,pilot,cap,items,apps,applications,pilotTitle,pilotText,boundary,boundaryText]=AISOP_COPY[lang];
+function aiSopFeature(lang, dict, full=false) {
+ const [label,title,desc,,pilot]=AISOP_COPY[lang];
  const heading=full?"h1":"h2";
- const path="/ai-sop/";
+ const path=full?"/ai-sop/":"/"+lang+"/solutions/ai-sop/";
+ const linkLabel=full ? dict.aiSop.productSite : dict.aiSop.learn;
  return `<section id="ai-sop" class="section" style="background:#102c3a;color:#f5fafb;padding:clamp(38px,6vw,85px) 0">
  <div class="shell" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px;align-items:center">
- <div><span class="eyebrow" style="color:#7de0d1">FEATURED PRODUCT · ${esc(label)}</span><${heading} style="color:white;font-size:clamp(32px,4.8vw,58px);line-height:1.12;margin:16px 0">${esc(title)}</${heading}><p style="color:#d4e7ea;font-size:1.12rem;max-width:58ch">${esc(desc)}</p><div class="hero-actions" style="margin-top:25px">${full?"":'<a class="btn btn-primary" href="'+path+'">'+esc(learn)+' →</a>'}<a class="btn btn-light" href="/${lang}/contact/">${esc(pilot)}</a></div></div>
- <div style="border:1px solid #59706e;padding:12px;background:#253b3f;border-radius:9px"><a href="/ai-sop/vision-demo"><img src="/ai-sop/media/process-5.jpg" alt="AI-SOP mechanical assembly process verification" style="width:100%;height:auto;display:block;border-radius:3px"></a><div style="display:flex;gap:15px;flex-wrap:wrap;margin:14px 8px 5px"><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/vision-demo">11 application videos →</a><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/#process-demo">Interactive demo →</a><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/brochure.pdf">PDF brochure ↓</a></div></div>
+ <div><span class="eyebrow" style="color:#7de0d1">${esc(label)}</span><${heading} style="color:white;font-size:clamp(32px,4.8vw,58px);line-height:1.12;margin:16px 0">${esc(title)}</${heading}><p style="color:#d4e7ea;font-size:1.12rem;max-width:58ch">${esc(desc)}</p><div class="hero-actions" style="margin-top:25px"><a class="btn btn-primary" href="${path}"${full ? ' hreflang="en"' : ''}>${esc(linkLabel)} →</a><a class="btn btn-light" href="/${lang}/contact/">${esc(pilot)}</a></div></div>
+ <div style="border:1px solid #59706e;padding:12px;background:#253b3f;border-radius:9px"><a href="/ai-sop/vision-demo" hreflang="en"><img src="/ai-sop/media/process-5.jpg" alt="${esc(dict.aiSop.imageAlt)}" loading="lazy" style="width:100%;height:auto;display:block;border-radius:3px"></a><div style="display:flex;gap:15px;flex-wrap:wrap;margin:14px 8px 5px"><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/vision-demo" hreflang="en">${esc(dict.aiSop.videos)} →</a><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/#process-demo" hreflang="en">${esc(dict.aiSop.demo)} →</a><a style="color:#b7dfca;font-weight:bold" href="/ai-sop/brochure.pdf" hreflang="en">${esc(dict.aiSop.brochure)} ↓</a></div></div>
  </div></section>`;
 }
 function aiSopPage(lang,dict) {
- const [label,title,desc,learn,pilot,cap,items,apps,applications,pilotTitle,pilotText,boundary,boundaryText]=AISOP_COPY[lang];
+ const [label,,desc,,pilot,cap,items,apps,applications,pilotTitle,pilotText,boundary,boundaryText]=AISOP_COPY[lang];
  const ui=UI[lang];
- const body=aiSopFeature(lang,true)+`<section class="section detail-scope"><div class="shell"><div class="section-head"><h2>${esc(cap)}</h2></div><div class="detail-cap-grid">${items.split("|").map((x,i)=>`<article><span>0${i+1}</span><h3>${esc(x)}</h3></article>`).join("")}</div></div></section><section class="section"><div class="shell"><h2>${esc(apps)}</h2><p>${esc(applications)}</p><h2 style="margin-top:32px">${esc(pilotTitle)}</h2><p>${esc(pilotText)}</p><div style="margin-top:28px;padding:20px;border-left:4px solid #197d83;background:#eff5f5;color:#193541"><strong>${esc(boundary)}</strong><p>${esc(boundaryText)}</p></div><a class="btn btn-primary" style="margin-top:25px" href="/${lang}/contact/">${esc(pilot)} →</a></div></section>`;
- return shellPage({lang,title:label,description:desc,canonicalPath:"solutions/ai-sop/",body,dict,ui});
+ const body=aiSopFeature(lang,dict,true)+`<section class="section detail-scope"><div class="shell"><div class="section-head"><h2>${esc(cap)}</h2></div><div class="detail-cap-grid">${items.split("|").map((x,i)=>`<article><span>0${i+1}</span><h3>${esc(x)}</h3></article>`).join("")}</div></div></section><section class="section"><div class="shell"><h2>${esc(apps)}</h2><p>${esc(applications)}</p><h2 style="margin-top:32px">${esc(pilotTitle)}</h2><p>${esc(pilotText)}</p><div style="margin-top:28px;padding:20px;border-left:4px solid #197d83;background:#eff5f5;color:#193541"><strong>${esc(boundary)}</strong><p>${esc(boundaryText)}</p></div><a class="btn btn-primary" style="margin-top:25px" href="/${lang}/contact/">${esc(pilot)} →</a></div></section>`;
+ return shellPage({lang,title:label,description:desc,canonicalPath:"solutions/ai-sop/",body,dict,ui,image:BASE+"/ai-sop/media/process-5.jpg"});
 }
 
 async function homePage(request, env, lang, dict) {
@@ -993,22 +995,24 @@ async function homePage(request, env, lang, dict) {
   const socialTags = `<meta property="og:site_name" content="Zhuhai Xiaodu Intelligent Technology"><meta property="og:type" content="website"><meta property="og:title" content="${esc(dict.meta.title)}"><meta property="og:description" content="${esc(searchDescription)}"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="${ogLocale}"><meta property="og:image" content="${esc(socialImage)}"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="${esc(dict.meta.title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(dict.meta.title)}"><meta name="twitter:description" content="${esc(searchDescription)}"><meta name="twitter:image" content="${esc(socialImage)}"><meta name="twitter:image:alt" content="${esc(dict.meta.title)}">`;
   return new HTMLRewriter()
     .on("html",{element(e){e.setAttribute("lang",LANGS[lang].asset)}})
-    .on("main",{element(e){e.prepend(aiSopFeature(lang),{html:true})}})
-    .on("nav.main-nav",{element(e){e.prepend(`<a href="/ai-sop/">AI-SOP</a>`,{html:true})}})
+    .on("#solutions",{element(e){e.before(aiSopFeature(lang,dict),{html:true})}})
+    .on("nav.main-nav",{element(e){e.prepend(`<a href="/${lang}/solutions/ai-sop/">AI-SOP</a>`,{html:true})}})
     .on("head",{element(e){e.append(links,{html:true});e.append(`${socialTags}<script type="application/ld+json">${sitePageJsonLd(lang,dict.meta.title,searchDescription,canonical)}</script>`,{html:true})}})
     .on("title",{element(e){e.setInnerContent(dict.meta.title)}})
     .on('meta[name="description"]',{element(e){e.setAttribute("content",searchDescription)}})
     .on("[data-i18n]",{element(e){const v=get(dict,e.getAttribute("data-i18n"));if(typeof v==="string")e.setInnerContent(v)}})
+    .on("[data-i18n-label]",{element(e){e.setAttribute("aria-label",get(dict,e.getAttribute("data-i18n-label")))}})
     .on("[data-route]",{element(e){e.setAttribute("href",`/${lang}/${e.getAttribute("data-route")}/`)}})
     .transform(baseRes);
 }
 
 function sitemap() {
-  const urls=["/","/ai-sop/","/ai-sop/privacy","/ai-sop/solutions/ev-battery","/ai-sop/solutions/automotive","/ai-sop/solutions/wiring-harness","/ai-sop/solutions/electronics","/ai-sop/solutions/electrical-cabinets","/ai-sop/solutions/spatial-guidance","/ai-sop/vision-demo","/ai-sop/specifications","/ai-sop/pilot","/ai-sop/roi","/ai-sop/resources","/ai-sop/resources/aoi","/ai-sop/resources/digital-sop","/ai-sop/resources/retrofit","/ai-sop/resources/fastening"].map(x=>BASE+x);
+  const urls=aiSopPagePaths.map(aiSopPageUrl);
   for(const lang of Object.keys(LANGS)){
     urls.push(`${BASE}/${lang}/`);
     urls.push(`${BASE}/${lang}/contact/`);
     urls.push(`${BASE}/${lang}/solutions/`);
+    urls.push(`${BASE}/${lang}/solutions/ai-sop/`);
     urls.push(`${BASE}/${lang}/cases/`);
     urls.push(`${BASE}/${lang}/industries/`);
     if (AUTOMATION_GUIDE[lang]) urls.push(`${BASE}/${lang}/resources/${AUTOMATION_GUIDE_SLUG}/`);
@@ -1021,7 +1025,7 @@ function sitemap() {
   const refreshed="2026-11-30";
   const updatedAt=(url)=>{
     const path=new URL(url).pathname;
-    if(/\/solutions\/ai-sop\/$/.test(path) || /^\/(zh-cn|zh-tw|en|ja|es|pt|ru)\/$/.test(path)) return "2026-12-07";
+    if(path.startsWith("/ai-sop/") || /\/solutions\/ai-sop\/$/.test(path) || /^\/(zh-cn|zh-tw|en|ja|es|pt|ru)\/(?:contact\/)?$/.test(path)) return "2026-12-07";
     if(/\/solutions\/robotic-workstation\/$/.test(path)) return refreshed;
     if(/\/industries\/laboratory-automation\/$/.test(path)) return refreshed;
     if(/\/solutions\/(robotic-automation|automated-sampling-lab)\/$/.test(path)) return refreshed;
@@ -1029,7 +1033,6 @@ function sitemap() {
     if(/\/industries\/(precision-manufacturing|mining-bulk-materials)\/$/.test(path)) return refreshed;
     if(/\/(solutions|industries)\/$/.test(path)) return refreshed;
     if(/^\/(en|zh-cn)\/resources\/industrial-automation-project-checklist\/$/.test(path)) return "2026-10-08";
-    if(/^\/(zh-cn|zh-tw|en|ja|es|pt|ru)\/contact\/$/.test(path)) return "2026-10-05T03:35:04.000Z";
     if(/^\/(zh-cn|zh-tw)\/cases\/$/.test(path)) return "2026-10-03T23:24:36.000Z";
     if(/^\/(zh-cn|zh-tw|ja)\/(solutions|cases)\/[^/]+\/$/.test(path)) return "2026-10-03T23:52:05.000Z";
     if(/^\/en\/solutions\/$/.test(path)) return "2026-10-05";
@@ -1048,9 +1051,8 @@ export default {
       return Response.redirect(url.toString(),308);
     }
     const path=url.pathname;
-    if(path==="/") return aiSop.fetch(new Request(new URL("/ai-sop/",request.url),request),env);
-    if(path==="/ai-sop") return Response.redirect(`${BASE}/ai-sop/`,308);
-    if(path.startsWith("/ai-sop/")) return aiSop.fetch(request,env);
+    if(path==="/" || path==="/ai-sop") return Response.redirect(new URL("/ai-sop/" + url.search, url),308);
+    if(path.startsWith("/ai-sop/")) return aiSop.fetch(request,env,sitePageJsonLd);
 
     if(path==="/__health") return Response.json({
       ok:true,
@@ -1060,10 +1062,6 @@ export default {
       version:"redirect-loop-fix-20260930"
     },{headers:{"cache-control":"no-store"}});
     if(path==="/api/inquiry" && request.method==="POST") return handleInquiry(request,env);
-    if(path==="/"){
-      const dict=await loadDict(env,"zh-cn");
-      return homePage(request,env,"zh-cn",dict);
-    }
     if(path==="/contact" || path==="/contact/" || path==="/inquiry" || path==="/inquiry/") return Response.redirect(`${BASE}/zh-cn/contact/`,301);
     if(path==="/sitemap.xml") return new Response(sitemap(),{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=3600"}});
     if(path==="/robots.txt") {
@@ -1098,7 +1096,7 @@ export default {
 
     const solutionMatch=rest.match(/^solutions\/([^/]+)$/);
     if(solutionMatch){
-      if(solutionMatch[1]==="ai-sop") return Response.redirect(`${BASE}/ai-sop/`,301);
+      if(solutionMatch[1]==="ai-sop") return new Response(aiSopPage(lang,dict),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
       if(solutionMatch[1]===WORKSTATION_SLUG) return new Response(workstationPage(lang,dict),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});
       const item=SOLUTIONS.find(x=>x.slug===solutionMatch[1]);
       if(item) return new Response(solutionPage(lang,dict,item),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=600"}});

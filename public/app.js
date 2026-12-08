@@ -27,21 +27,27 @@
   addEventListener("scroll", syncHeader, { passive: true });
 
   if (toggle && nav) {
+    const closeNav = () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
     nav.addEventListener("click", (event) => {
       if (event.target.closest("a")) {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+        closeNav();
+      }
+    });
+    addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        closeNav();
+        toggle.focus();
       }
     });
     addEventListener("resize", () => {
-      if (innerWidth > 1100) {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
+      if (getComputedStyle(toggle).display === "none") closeNav();
     });
   }
 
@@ -52,6 +58,6 @@
     if (supported.includes(parts[0])) parts[0] = next;
     else parts.unshift(next);
     const nextPath = "/" + parts.join("/") + (location.pathname.endsWith("/") ? "/" : "");
-    location.href = nextPath + location.hash;
+    location.href = nextPath + location.search + location.hash;
   });
 })();

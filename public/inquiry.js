@@ -18,9 +18,17 @@
     if(!fileList||!fileInput) return;
     const files=[...(fileInput.files||[])];
     const total=files.reduce((n,f)=>n+f.size,0);
-    fileList.innerHTML=files.length
-      ? files.map(f=>`<em>${f.name} · ${fmtBytes(f.size)}</em>`).join("")+`<b>Total · ${fmtBytes(total)}</b>`
-      : "";
+    fileList.replaceChildren();
+    for (const file of files) {
+      const item=document.createElement("em");
+      item.textContent=`${file.name} · ${fmtBytes(file.size)}`;
+      fileList.append(item);
+    }
+    if (files.length) {
+      const totalLabel=document.createElement("b");
+      totalLabel.textContent=`${form.dataset.fileTotal || "Total"} · ${fmtBytes(total)}`;
+      fileList.append(totalLabel);
+    }
     fileList.classList.toggle("file-warning",files.length>5||total>4*1024*1024);
   };
 
@@ -43,7 +51,7 @@
     if(files.length>5||total>4*1024*1024){
       result.hidden=false;
       result.className="inquiry-result error";
-      result.textContent=form.dataset.required || "Please review file limits.";
+      result.textContent=form.dataset.fileError || "Please review file limits.";
       return;
     }
 
@@ -60,7 +68,7 @@
       const idLabel=form.dataset.idLabel||"Inquiry ID";
       const title=form.dataset.success||"Inquiry created";
       const message=data.emailSent ? (form.dataset.emailed||"Sent.") : (form.dataset.fallback||"Email fallback required.");
-      const attachNote=(data.files||[]).length ? `<p class="result-note">${form.dataset.attachNote||""}</p>` : "";
+      const attachNote=!data.emailSent&&(data.files||[]).length ? `<p class="result-note">${form.dataset.attachNote||""}</p>` : "";
       const emailButton=!data.emailSent&&data.fallbackMailto
         ? `<a class="btn result-primary" href="${data.fallbackMailto}">${form.dataset.openEmail||"Open Email Client"} →</a>`
         : "";
@@ -89,7 +97,7 @@
     }catch(error){
       result.hidden=false;
       result.className="inquiry-result error";
-      result.textContent="Submission failed. Please email Yusuf directly at abd.yusuf.ibrahim.mustafa@gmail.com, or reach Yusuf by phone at +86 13242694270.";
+      result.textContent=form.dataset.error || "Try again or contact Yusuf using the email and phone above.";
     }finally{
       if(submit){
         submit.disabled=false;

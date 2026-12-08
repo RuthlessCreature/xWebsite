@@ -1,6 +1,6 @@
 const sites = [
   { host: "xiaodu.tech", home: "https://xiaodu.tech/en/", titleTopic: "industrial automation", headingTopic: "industrial automation", contact: "https://xiaodu.tech/zh-cn/contact/", sitemap: "https://xiaodu.tech/sitemap.xml" },
-  { host: "www.staychina.org", home: "https://www.staychina.org/en", titleTopic: "China company setup", headingTopic: "company in China", contact: "https://www.staychina.org/en/contact", sitemap: "https://www.staychina.org/sitemap.xml", workerOrigin: "https://pwebsite.nostalgia-ho.workers.dev" },
+  { host: "www.staychina.org", home: "https://www.staychina.org/en", focusPage: "https://www.staychina.org/en/china-setup", focusTopic: "China company setup", contact: "https://www.staychina.org/en/contact", sitemap: "https://www.staychina.org/sitemap.xml", workerOrigin: "https://pwebsite.nostalgia-ho.workers.dev" },
   { host: "pomerol.trade", home: "https://pomerol.trade/en/", titleTopic: "China product sourcing", headingTopic: "China product sourcing", focusPage: "https://pomerol.trade/china-sourcing-agent/", focusTopic: "China sourcing agent", contact: "https://pomerol.trade/contact/", sitemap: "https://pomerol.trade/sitemap.xml" },
 ];
 const key = "6ef27e4a81efe1ff6c679ee852d012f2";
@@ -168,7 +168,7 @@ for (const site of sites) {
 
   const homepage = await readSiteRoute(site, site.home);
   const homepagePage = inspectPage(homepage.text, site.home);
-  if (homepagePage.h1.length !== 1 || !homepagePage.title[0]?.toLowerCase().includes(site.titleTopic.toLowerCase()) || !homepagePage.h1[0]?.toLowerCase().includes(site.headingTopic.toLowerCase())) {
+  if (homepagePage.h1.length !== 1 || (site.titleTopic && !homepagePage.title[0]?.toLowerCase().includes(site.titleTopic.toLowerCase())) || (site.headingTopic && !homepagePage.h1[0]?.toLowerCase().includes(site.headingTopic.toLowerCase()))) {
     throw new Error(`${site.host}: homepage title/H1 do not cover the configured topic`);
   }
   if (site.host === "xiaodu.tech" && !homepagePage.title[0]?.toLowerCase().includes("zhuhai xiaodu")) {

@@ -1,0 +1,20 @@
+.product-page-heading {
+  font-size: clamp(35px, 4.4vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  margin: 0 0 20px;
+}
+
+.spec-table-scroll {
+  overflow-x: auto;
+}
+
+.lead-status a {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .product-page-heading {
+    font-size: 36px;
+  }
+}
